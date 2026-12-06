@@ -8,6 +8,7 @@ report.py — генерація фінального HTML-звіту за ре�
 """
 
 import base64
+from html import escape as html_escape
 import io
 import math
 from datetime import datetime
@@ -291,7 +292,7 @@ def generate_report_html(session: dict) -> str:
         </details>'''
 
     date_str = session.get("date", datetime.now().strftime("%Y-%m-%d %H:%M"))
-    name = session.get("name") or ("Учасник" if lang == "ua" else "Participant")
+    name = html_escape(session.get("name") or ("Учасник" if lang == "ua" else "Participant"))
     duration = session.get("duration_str", "—")
 
     html = f'''<!DOCTYPE html>

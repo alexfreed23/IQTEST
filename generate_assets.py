@@ -31,14 +31,21 @@ GRID_SIZE = CELL * 3 + PAD * 4
 
 
 def font(size, bold=False):
-    candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
-        else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
+    # DejaVu (Linux або з matplotlib) чи Segoe UI / Arial (Windows) — усі з кирилицею
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    candidates = [os.path.join("/usr/share/fonts/truetype/dejavu", name)]
+    try:
+        import matplotlib
+        candidates.append(os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf", name))
+    except ImportError:
+        pass
+    win = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    candidates += [os.path.join(win, "segoeuib.ttf" if bold else "segoeui.ttf"),
+                   os.path.join(win, "arialbd.ttf" if bold else "arial.ttf")]
     for c in candidates:
         if os.path.exists(c):
             return ImageFont.truetype(c, size)
-    return ImageFont.load_default()
+    raise RuntimeError("Не знайдено шрифту з кирилицею для генерації зображень")
 
 
 def new_canvas(w, h):
@@ -112,8 +119,14 @@ def build_puzzle(filename, title, grid_rule, option_rules, correct_index):
     option_rules: список з 6 елементів (kind, fill, rotation, count) — варіанти відповіді
     correct_index: індекс (0..5) правильного варіанта у option_rules
     """
-    W = GRID_SIZE + 40
-    H = GRID_SIZE + 40 + 40 + 150  # сітка + підпис + варіанти
+    # Сітка ліворуч, 6 варіантів — двома стовпцями праворуч (раніше варіанти в один рядок
+    # не вміщались у ширину зображення: «А» та «Е» обрізались).
+    opt_size = 100
+    gap = 16
+    label_h = 26
+    opts_w = 2 * opt_size + gap
+    W = 20 + GRID_SIZE + 36 + opts_w + 20
+    H = 20 + GRID_SIZE + 52
     img, draw = new_canvas(W, H)
 
     x0, y0 = 20, 20
@@ -133,22 +146,21 @@ def build_puzzle(filename, title, grid_rule, option_rules, correct_index):
             kind, fill, rot, cnt = grid_rule(r, c)
             draw_shape(draw, cx, cy, 46, kind, fill, rotation=rot, count=cnt, gap=26)
 
-    label(draw, (W / 2, y0 + GRID_SIZE + 24), title, size=17, color=MUTED, bold=False)
+    label(draw, (W / 2, y0 + GRID_SIZE + 28), title, size=17, color=MUTED, bold=False)
 
-    # Варіанти відповіді
-    opt_y = y0 + GRID_SIZE + 55
-    opt_size = 100
-    gap = 16
-    total_w = 6 * opt_size + 5 * gap
-    start_x = (W - total_w) / 2
+    # Варіанти відповіді: 3 рядки × 2 стовпці
+    ox0 = x0 + GRID_SIZE + 36
+    row_h = opt_size + label_h
+    oy0 = y0 + (GRID_SIZE - 3 * row_h + 10) / 2
     letters = "АБВГДЕ"
     for i, (kind, fill, rot, cnt) in enumerate(option_rules):
-        ox = start_x + i * (opt_size + gap)
-        box = (ox, opt_y, ox + opt_size, opt_y + opt_size)
+        ox = ox0 + (i % 2) * (opt_size + gap)
+        oy = oy0 + (i // 2) * row_h
+        box = (ox, oy, ox + opt_size, oy + opt_size)
         draw.rounded_rectangle(box, radius=8, fill=(38, 43, 55), outline=GRID_LINE, width=1)
-        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2 - 6
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         draw_shape(draw, cx, cy, 34, kind, fill, rotation=rot, count=cnt, gap=20)
-        label(draw, ((box[0] + box[2]) / 2, box[3] + 14), letters[i], size=16, color=GOLD)
+        label(draw, ((box[0] + box[2]) / 2, box[3] + 13), letters[i], size=16, color=GOLD)
 
     path = os.path.join(OUT_DIR, filename)
     img.save(path)
