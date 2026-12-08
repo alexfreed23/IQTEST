@@ -24,7 +24,7 @@ BAND_INFO = {
     "genius": {
         "label": {"ua": "Дуже високий рівень", "en": "Very Superior"},
         "text": {
-            "ua": "Результат потрапляє до найвищого діапазону (топ ~2% populяції за нормальним розподілом). Це свідчить про виняткову здатність швидко розпізнавати закономірності та оперувати абстрактними поняттями в умовах тесту.",
+            "ua": "Результат потрапляє до найвищого діапазону (топ ~2% популяції за нормальним розподілом). Це свідчить про виняткову здатність швидко розпізнавати закономірності та оперувати абстрактними поняттями в умовах тесту.",
             "en": "The result falls into the top range (top ~2% of the population under a normal distribution). This indicates an exceptional ability to quickly recognize patterns and manipulate abstract concepts under test conditions.",
         },
     },
