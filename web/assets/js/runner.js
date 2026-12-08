@@ -49,7 +49,7 @@
       <div class="progress" aria-hidden="true"><i style="width:${from}"></i></div>
       <div class="glass qcard swap">
         <p class="mut" style="margin:0;font-size:15px">${esc(ins.prompt)}${ins.period ? ` <span class="tag">${esc(ins.period)}</span>` : ''}</p>
-        <p class="q" id="qt">${esc(it.t)}</p>
+        <p class="q" id="qt">${esc(it.t)}</p>${it.hint ? `<p class="hint">${esc(it.hint)}</p>` : ''}
         <div class="opts" role="group" aria-labelledby="qt">
           ${ins.options.map((o, k) => `<button class="opt" data-v="${o.v}" aria-pressed="${answers[i] === o.v}"><kbd>${k + 1}</kbd>${esc(o.t)}</button>`).join('')}
         </div>
@@ -110,7 +110,7 @@
         <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="12"/>
         <circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round"
           stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - p)}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px ${col})"/></svg>
-      <div class="val">${r.value === null ? '<b style="font-size:30px">5 рис</b>' : `<b id="cnt">0</b><span>${esc((r.unit || ' з ' + r.max).trim())}</span>`}</div></div>`;
+      <div class="val">${r.value === null ? `<b style="font-size:${(r.badge || '').length > 8 ? 22 : 28}px">${esc(r.badge || '')}</b>` : `<b id="cnt">0</b><span>${esc((r.unit || ' з ' + r.max).trim())}</span>`}</div></div>`;
   }
 
   function finish() {

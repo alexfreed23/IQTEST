@@ -133,6 +133,7 @@ nav.top a.l:hover::after, nav.top a.l[aria-current]::after { transform: scaleX(1
 .progress i { display: block; height: 100%; background: var(--grad); border-radius: 99px; box-shadow: 0 0 14px rgba(34, 211, 238, .8); transition: width .35s cubic-bezier(.2, .8, .2, 1); }
 .qcard { padding: clamp(20px, 3.4vw, 36px); }
 .q { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.5vw, 27px); line-height: 1.35; margin: 6px 0 24px; }
+.hint { margin: -14px 0 20px; color: var(--mut); font-size: 15px; padding-left: 12px; border-left: 2px solid var(--violet); }
 .opts { display: grid; gap: 10px; }
 .opt { text-align: left; font: 600 16.5px var(--sans); padding: 15px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); cursor: pointer; display: flex; gap: 14px; align-items: center; transition: border-color .2s, background .2s, transform .12s; }
 .opt:hover { border-color: rgba(34, 211, 238, .55); background: rgba(34, 211, 238, .07); transform: translateX(3px); }

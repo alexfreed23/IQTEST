@@ -53,12 +53,28 @@ test('WHO-5: відсоток і пороги 28/50', () => {
   assert.deepEqual(scoreInstrument('who5', [0, 0, 0, 0, 0]).next, ['phq9']);
 });
 
-test('ASRS-6: «значущі» відповіді — від «іноді» для 1–3, від «часто» для 4–6; позитивно від 4', () => {
-  assert.equal(scoreInstrument('asrs', [2, 2, 2, 2, 2, 2]).value, 3);
-  assert.equal(scoreInstrument('asrs', [2, 2, 2, 2, 2, 2]).level, 'ok');
-  assert.equal(scoreInstrument('asrs', [2, 2, 2, 3, 0, 0]).value, 4);
-  assert.equal(scoreInstrument('asrs', [2, 2, 2, 3, 0, 0]).level, 'warn');
-  assert.equal(scoreInstrument('asrs', [1, 1, 1, 4, 4, 4]).value, 3);
+test('ASRS-v1.1: результат лише за частиною A (пороги «іноді» для 1–3, «часто» для 4–6), позитивно від 4', () => {
+  const A = (a) => scoreInstrument('asrs', a.concat(Array(12).fill(0)));
+  assert.equal(A([2, 2, 2, 2, 2, 2]).value, 3);
+  assert.equal(A([2, 2, 2, 2, 2, 2]).level, 'ok');
+  assert.equal(A([2, 2, 2, 3, 0, 0]).value, 4);
+  assert.equal(A([2, 2, 2, 3, 0, 0]).level, 'warn');
+  assert.equal(A([1, 1, 1, 4, 4, 4]).value, 3);
+  // частина B на скринінг не впливає
+  const onlyB = scoreInstrument('asrs', Array(6).fill(0).concat(Array(12).fill(4)));
+  assert.equal(onlyB.value, 0);
+  assert.equal(onlyB.level, 'ok');
+});
+
+test('ASRS-v1.1: 18 пунктів, по 9 неуважності й гіперактивності; пороги частини B', () => {
+  const ins = INSTRUMENTS.asrs;
+  assert.equal(ins.items.length, 18);
+  assert.equal(ins.items.filter((i) => i.part === 'A').length, 6);
+  assert.equal(ins.items.filter((i) => i.d === 'i').length, 9);
+  // «іноді» значуще для пунктів 1, 2, 3, 9, 12, 16, 18 (бланк ВООЗ)
+  assert.deepEqual(ins.items.map((it, i) => (it.cut === 2 ? i + 1 : 0)).filter(Boolean), [1, 2, 3, 9, 12, 16, 18]);
+  const r = scoreInstrument('asrs', fill('asrs', 4));
+  assert.deepEqual(r.lines.map((l) => l.value), [9, 9]);
 });
 
 test('OCI-R: поріг 21, шість підшкал по 3 пункти (0–12)', () => {
@@ -76,24 +92,39 @@ test('OCI-R: поріг 21, шість підшкал по 3 пункти (0–1
   assert.ok(r.lines.every((l) => l.value === 12));
 });
 
-test('Велика п’ятірка: зворотні пункти й діапазон 4–20', () => {
+test('Велика п’ятірка (IPIP-50): ключі оригіналу, діапазон 10–50', () => {
   const ins = INSTRUMENTS.bigfive;
-  // усі «точно про мене» → прямі 5, зворотні 1. У E, A, C, N по 2 прямі й 2 зворотні → 12 (середина);
-  // у відкритості (Intellect/Imagination) в оригіналі 1 прямий і 3 зворотні → 5 + 1 + 1 + 1 = 8
-  const mid = scoreInstrument('bigfive', fill('bigfive', 5));
-  assert.ok(mid.lines.filter((l) => l.key !== 'O').every((l) => l.value === 12 && l.level === 'mid'));
-  assert.equal(mid.lines.find((l) => l.key === 'O').value, 8);
-  const signs = {};
-  ins.items.forEach((it) => (signs[it.key] = (signs[it.key] || '') + (it.sign > 0 ? '+' : '-')));
-  assert.deepEqual(signs, { E: '+-+-', A: '+-+-', C: '+-+-', N: '+-+-', O: '+---' });
-  // максимальна екстраверсія: прямі E = 5, зворотні E = 1
-  const a = ins.items.map((it) => (it.key === 'E' ? (it.sign > 0 ? 5 : 1) : 3));
-  const e = scoreInstrument('bigfive', a).lines.find((l) => l.key === 'E');
-  assert.equal(e.value, 20);
+  assert.equal(ins.items.length, 50);
+  const plus = {}, n = {};
+  ins.items.forEach((it) => { n[it.key] = (n[it.key] || 0) + 1; plus[it.key] = (plus[it.key] || 0) + (it.sign > 0 ? 1 : 0); });
+  assert.deepEqual(n, { E: 10, A: 10, C: 10, N: 10, O: 10 });
+  assert.deepEqual(plus, { E: 5, A: 6, C: 6, N: 8, O: 7 });
+  // «ні так, ні ні» скрізь → середина 30
+  assert.ok(scoreInstrument('bigfive', fill('bigfive', 3)).lines.every((l) => l.value === 30 && l.level === 'mid'));
+  const max = (k) => ins.items.map((it) => (it.key === k ? (it.sign > 0 ? 5 : 1) : 3));
+  const e = scoreInstrument('bigfive', max('E')).lines.find((l) => l.key === 'E');
+  assert.equal(e.value, 50);
   assert.equal(e.level, 'hi');
-  // висока тривожність (N) = низька емоційна стабільність
-  const n = ins.items.map((it) => (it.key === 'N' ? (it.sign > 0 ? 5 : 1) : 3));
-  assert.equal(scoreInstrument('bigfive', n).lines.find((l) => l.key === 'S').value, 4);
+  // високий нейротизм = низька емоційна стабільність
+  const s = scoreInstrument('bigfive', max('N')).lines.find((l) => l.key === 'S');
+  assert.equal(s.value, 10);
+  assert.equal(s.level, 'lo');
+});
+
+test('Темперамент: квадранти екстраверсія × стабільність', () => {
+  const ins = INSTRUMENTS.temperament;
+  assert.equal(ins.items.length, 20);
+  const at = (E, N) => scoreInstrument('temperament', ins.items.map((it) => {
+    const hi = it.key === 'E' ? E : N; // true → максимум риси
+    return hi ? (it.sign > 0 ? 5 : 1) : it.sign > 0 ? 1 : 5;
+  }));
+  assert.equal(at(true, false).label, 'Сангвінік');
+  assert.equal(at(true, true).label, 'Холерик');
+  assert.equal(at(false, false).label, 'Флегматик');
+  assert.equal(at(false, true).label, 'Меланхолік');
+  assert.equal(scoreInstrument('temperament', fill('temperament', 3)).label, 'Змішаний тип');
+  // Велика п'ятірка теж показує темперамент
+  assert.match(scoreInstrument('bigfive', fill('bigfive', 3)).text, /^Темперамент: змішаний тип/);
 });
 
 test('неповні або недопустимі відповіді відхиляються', () => {
