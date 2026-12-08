@@ -5,6 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лабораторія IQ</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <style>
 /* VOICE everyday-learning: точний, спокійний, як науковий посібник із живим тестом
    IDEA друкована таблиця психометричного буклета: матриці Равена, номери завдань, бланк відповідей
@@ -89,6 +90,20 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 @media(max-width:860px){.hero,.res,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.bars div{grid-template-columns:8.5em minmax(0,1fr) 3em}nav a{font-size:14px}.facts .num{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- шкіра «хайтек», спільна з рештою Лабораторії ---- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#070912;--ink:#eef1ff;--mut:#97a0c3;--line:rgba(140,160,255,.18);--pan:rgba(18,24,48,.6);--car:#f472b6;--pru:#22d3ee;--pruF:#123a52;--onP:#070912}
+body{font-family:Manrope,'Segoe UI',system-ui,sans-serif;background:#070912}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 0%,rgba(139,92,246,.28),transparent 70%),radial-gradient(ellipse 50% 45% at 100% 35%,rgba(34,211,238,.16),transparent 70%),linear-gradient(rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px}
+h1,h2,h3,nav b{font-family:Unbounded,'Segoe UI',sans-serif;font-weight:600;letter-spacing:-.01em}
+.num{font-family:'JetBrains Mono',Consolas,monospace;letter-spacing:0}
+nav{background:rgba(7,9,18,.72)!important}
+.plate{backdrop-filter:blur(12px);box-shadow:0 20px 60px -30px rgba(139,92,246,.6)}
+.btn{font-family:Manrope,sans-serif;font-weight:700;border:1px solid var(--line);background:rgba(28,36,70,.6);border-radius:12px;transition:transform .15s,box-shadow .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(34,211,238,.45);filter:none}
+.btn.pri{border:0;background:linear-gradient(120deg,#22d3ee,#8b5cf6 55%,#f472b6);color:#fff;box-shadow:0 10px 34px -10px rgba(139,92,246,.8)}
+.prog b,.bars s b{background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f472b6);box-shadow:0 0 12px rgba(34,211,238,.7)}
+.cell.on{box-shadow:0 0 16px rgba(34,211,238,.7)}
 </style>
 </head>
 <body>

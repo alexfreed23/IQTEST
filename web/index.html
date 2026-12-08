@@ -2,8 +2,9 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 26 26%27%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%2711%27 fill=%27%23070912%27 stroke=%27%238b5cf6%27 stroke-width=%272%27/%3E%3Ccircle cx=%2713%27 cy=%2713%27 r=%274%27 fill=%27%2322d3ee%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070912">
 <title>Лабораторія — тести про себе: IQ, особистість, емоційний стан</title>
 <meta name="description" content="Безкоштовні тести для самоперевірки: IQ, тип особистості (Велика п’ятірка), самопочуття, тривожність, депресія, РДУГ, нав’язливості. Результати лишаються на вашому пристрої.">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -11,10 +12,43 @@
 <body>
 <main>
   <section class="band">
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">лабораторія самопізнання</span>
+        <h1>Зазирніть <span class="grad">у власний розум</span></h1>
+        <p class="lead">Мислення, риси характеру, емоційний стан — у тестах, якими користуються дослідники й лікарі в усьому світі. Без реєстрації, без реклами, без передавання ваших відповідей.</p>
+        <div class="row">
+          <a class="btn pri" href="#tests">Обрати тест</a>
+          <a class="btn" href="istoriia.html">Що таке «норма»?</a>
+        </div>
+        <div class="stats">
+          <div><b class="mono" data-count="7">7</b><span>тестів</span></div>
+          <div><b class="mono" data-count="0">0</b><span>даних на сервері</span></div>
+          <div><b class="mono">~2–15</b><span>хвилин на тест</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="-200 -200 400 400">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+            <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#a78bfa"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle r="70" fill="url(#core)" opacity=".55"><animate attributeName="r" values="62;76;62" dur="5s" repeatCount="indefinite"/></circle>
+          <g fill="none" stroke="url(#hg)" filter="url(#glow)">
+            <circle r="96" stroke-width="1" opacity=".6" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/></circle>
+            <circle r="132" stroke-width="1.4" opacity=".75" stroke-dasharray="120 40 20 40"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="44s" repeatCount="indefinite"/></circle>
+            <circle r="172" stroke-width=".8" opacity=".35"/>
+          </g>
+          <g id="net" filter="url(#glow)"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tests" style="padding-top:0">
     <div class="wrap">
-      <h1>Дізнайтеся про себе більше</h1>
-      <p class="lead">Тести на мислення, риси характеру та емоційний стан. Для скринінгів використано відомі опитувальники, які застосовують лікарі й дослідники в усьому світі.</p>
-      <div class="notice">
+      <div class="notice reveal">
         <h3>Перш ніж почати</h3>
         <p>Це самоперевірка, а не діагноз. Опитувальники про депресію, тривогу, РДУГ чи нав’язливості показують, чи варто звернутися до фахівця, — встановити діагноз може лише лікар.</p>
         <p style="margin:0">Ваші відповіді нікуди не надсилаються. Результат зберігається на цьому пристрої, лише якщо ви натиснете «Зберегти».</p>
@@ -24,24 +58,51 @@
   </section>
 </main>
 <script src="assets/js/layout.js"></script>
+<script src="assets/js/icons.js"></script>
 <script src="assets/js/instruments.js"></script>
 <script>
 (function () {
+  // нейромережа в першому екрані: вузли на кільцях і зв'язки, що пульсують
+  const net = document.getElementById('net');
+  const nodes = [];
+  [[96, 6, 0], [132, 9, 0.3], [172, 12, 0.1]].forEach(([r, n, off]) => {
+    for (let k = 0; k < n; k++) {
+      const a = (k / n + off) * Math.PI * 2;
+      nodes.push([Math.cos(a) * r, Math.sin(a) * r, r]);
+    }
+  });
+  const colors = ['#22d3ee', '#8b5cf6', '#f472b6'];
+  let h = '';
+  nodes.forEach(([x, y, r], k) => {
+    const near = nodes.map((m, j) => [j, Math.hypot(m[0] - x, m[1] - y)]).filter(([j, d]) => j > k && d < 82).slice(0, 2);
+    near.forEach(([j]) => {
+      const dur = (3 + (k % 5)).toFixed(1);
+      h += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${nodes[j][0].toFixed(1)}" y2="${nodes[j][1].toFixed(1)}" stroke="url(#hg)" stroke-width=".9" opacity=".35"><animate attributeName="opacity" values=".12;.7;.12" dur="${dur}s" begin="${(k * 0.37).toFixed(2)}s" repeatCount="indefinite"/></line>`;
+    });
+    const c = colors[k % 3];
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r > 150 ? 3 : 4}" fill="${c}"><animate attributeName="r" values="${r > 150 ? '2.4;4;2.4' : '3;5.5;3'}" dur="${(2.4 + (k % 4) * 0.7).toFixed(1)}s" begin="${(k * 0.21).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+  });
+  net.innerHTML = h;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.hero-art animate, .hero-art animateTransform').forEach((a) => a.remove());
+
+  // каталог
   const { INSTRUMENTS, GROUPS } = LabInstruments;
-  const box = document.getElementById('catalog');
-  const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'запитання' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'запитання' : 'запитань');
-  box.innerHTML = GROUPS.map((g) => {
+  const plural = (n) => ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'запитання' : n % 10 === 1 && n % 100 !== 11 ? 'запитання' : 'запитань');
+  const arrow = '<svg class="go" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const card = (href, id, title, text, meta) =>
+    `<a class="card reveal" href="${href}" style="--c:${LAB_UI[id].c}"><span class="ic">${labIcon(id)}</span>${arrow}<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="meta">${meta}</div></a>`;
+  document.getElementById('catalog').innerHTML = GROUPS.map((g) => {
     let cards = '';
     if (g.id === 'mind') {
-      cards += `<a class="card" href="iq.html"><h3>Тест IQ</h3><p>Матриці, числові ряди, слова, просторове мислення, пам’ять і швидкість. Завдання щоразу нові, складність підлаштовується під вас.</p>
-        <div class="meta"><span>≈ 15 хв</span><span>21 завдання</span></div></a>`;
+      cards += card('iq.html', 'iq', 'Тест IQ', 'Матриці, числові ряди, слова, просторове мислення, пам’ять і швидкість. Завдання щоразу нові, складність підлаштовується під вас.', '<span>≈ 15 хв</span><span>21 етап</span><span class="tag">адаптивний</span>');
     }
     for (const ins of Object.values(INSTRUMENTS).filter((x) => x.group === g.id)) {
-      cards += `<a class="card" href="test.html?t=${ins.id}"><h3>${esc(ins.title)}</h3><p>${esc(ins.short)}</p>
-        <div class="meta"><span>≈ ${ins.minutes} хв</span><span>${ins.items.length} ${plural(ins.items.length)}</span>${ins.adult ? '<span class="tag">18+</span>' : ''}${ins.clinical ? '<span class="tag">скринінг</span>' : ''}</div></a>`;
+      cards += card(`test.html?t=${ins.id}`, ins.id, ins.title, ins.short,
+        `<span>≈ ${ins.minutes} хв</span><span>${ins.items.length} ${plural(ins.items.length)}</span>${ins.adult ? '<span class="tag">18+</span>' : ''}${ins.clinical ? '<span class="tag hot">скринінг</span>' : ''}`);
     }
-    return `<div class="group"><h2>${esc(g.title)}</h2><p class="mut">${esc(g.text)}</p><div class="grid">${cards}</div></div>`;
+    return `<div class="group"><div class="group-head reveal"><div><span class="eyebrow">${esc(g.id === 'mind' ? '01' : g.id === 'personality' ? '02' : g.id === 'mood' ? '03' : '04')}</span><h2>${esc(g.title)}</h2></div><p>${esc(g.text)}</p></div><div class="grid">${cards}</div></div>`;
   }).join('');
+  labReveal();
 })();
 </script>
 </body>

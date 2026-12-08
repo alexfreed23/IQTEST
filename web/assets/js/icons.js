@@ -1,0 +1,14 @@
+/* Іконки й кольори тестів (лінійні SVG у стилі Lucide). */
+const LAB_UI = {
+  iq: { c: '#22d3ee', i: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/>' },
+  bigfive: { c: '#a78bfa', i: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="20" cy="9.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/><circle cx="7" cy="19.5" r="1.5"/><circle cx="4" cy="9.5" r="1.5"/><path d="M12 5v4M18.6 10.1l-3.8 1.2M16.2 18.2l-2.4-3.4M7.8 18.2l2.4-3.4M5.4 10.1l3.8 1.2"/>' },
+  who5: { c: '#34d399', i: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+  gad7: { c: '#fbbf24', i: '<path d="M2 12h3l2.5-6 4 13 3-9 2 4H22"/>' },
+  phq9: { c: '#f472b6', i: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 22l1-2M12 22l1-2M16 22l1-2"/>' },
+  asrs: { c: '#fb923c', i: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M22 2 13.5 10.5"/>' },
+  ocir: { c: '#60a5fa', i: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l3 2"/>' },
+};
+function labIcon(id) {
+  const u = LAB_UI[id] || LAB_UI.iq;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${u.i}</svg>`;
+}
