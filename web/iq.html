@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторія IQ</title>
+<style>
+/* VOICE everyday-learning: точний, спокійний, як науковий посібник із живим тестом
+   IDEA друкована таблиця психометричного буклета: матриці Равена, номери завдань, бланк відповідей
+   PICTURE жива матриця 3×3 у першому екрані — її можна розв'язати одразу; далі сам тест на її місці
+   COLOUR білий / нічний #0f1217, чорнило, кармін #c1121f як акцент, прусська синь #0b4f8a як опора
+   TYPE Literata для заголовків і чисел, Inter для інтерфейсу
+   LAYOUT ноутбук: заголовок і параметри ліворуч, велика таблиця праворуч; телефон: заголовок, таблиця, кнопки */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mut:light-dark(#5a6170,#9aa3b4);--line:light-dark(#d9dde4,#2a303b);--pan:light-dark(#f3f5f8,#171b23);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6aa9e8);--pruF:light-dark(#0b4f8a,#0d2a47);--onP:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Literata,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--pru)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:Literata,serif;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}nav a:hover{color:var(--car)}
+.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:0 22px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--car);border-color:var(--car);color:#fff}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible,.opt:focus-visible,.cell:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}
+.facts div{padding:12px 0}.facts .num{font-size:30px;color:var(--pru)}.facts span{font-size:14px;color:var(--mut)}
+.lead{font-size:18px;color:var(--mut)}
+.plate{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,26px)}
+.plate .cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin-bottom:12px;flex-wrap:wrap}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}
+.mx div,.opt{aspect-ratio:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.mx svg,.opt svg{width:84%;height:84%}
+.mx .q{border:2px dashed var(--car);font:650 40px Literata,serif;color:var(--car)}
+.opts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px auto 0;max-width:620px}
+.opts.c4,.opts.c5{max-width:none}
+.opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{cursor:pointer;position:relative;font:600 20px Inter,sans-serif;padding:4px}
+.opt.txt{aspect-ratio:auto;min-height:56px;font-size:17px;padding:10px}
+.opt:hover{border-color:var(--pru)}.opt.ok{border:2px solid var(--pru);background:color-mix(in srgb,var(--pru) 12%,var(--bg))}.opt.bad{border:2px solid var(--car)}
+.opt i{position:absolute;top:4px;left:7px;font:500 12px Inter;color:var(--mut);font-style:normal}
+.fb{min-height:48px;margin-top:12px;font-size:15px;color:var(--mut)}
+.test{max-width:880px;margin:0 auto}
+.thead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.thead h2{font-size:clamp(24px,3vw,32px);margin:0}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:12px 0 4px;overflow:hidden}.prog b{display:block;height:100%;background:var(--pru);transition:width .3s}
+.timer{height:3px;background:transparent;margin-bottom:18px}.timer b{display:block;height:100%;background:var(--car)}
+.stem{font:650 clamp(24px,3.4vw,34px) Literata,serif;letter-spacing:-.01em;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.hint{color:var(--mut);font-size:15px}
+.grid{display:grid;gap:8px;margin:14px auto;max-width:340px}
+.cell{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:background .15s}
+.cell.on{background:var(--pru)}.cell.pick{background:var(--car)}
+.poly{display:grid;grid-template-columns:minmax(0,170px);justify-content:center}
+.test .opts.c4 .opt:not(.txt){max-width:170px;justify-self:center;width:100%}
+.sym{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:clamp(30px,6vw,44px);margin:14px 0}
+.sym span{width:1.5em;height:1.5em;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.sym.tg span{border-color:var(--pru);color:var(--pru)}
+.row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.big{font-size:clamp(72px,12vw,120px);color:var(--car);line-height:1}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--mut)}
+.bars div{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bars s{display:block;height:10px;border-radius:5px;background:var(--line);text-decoration:none}.bars s b{display:block;height:100%;border-radius:5px;background:var(--pru)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hist{font-size:14px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dark{background:var(--pruF);color:var(--onP)}.dark p,.dark li{color:#dce8f6}.dark a{color:#fff}
+.dark svg text{stroke:#0b4f8a;fill:#dce8f6}
+:root[data-theme=dark] .dark svg text{stroke:#0d2a47}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dark svg text{stroke:#0d2a47}}
+.myth{border-top:2px solid var(--ink);padding-top:12px}.myth b{display:block;font:650 19px Literata,serif;margin-bottom:6px}
+.myth small{display:inline-block;font-size:13px;font-weight:600;color:var(--car);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+ol.src{padding-left:1.3em;font-size:15px}ol.src li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.hero,.res,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.bars div{grid-template-columns:8.5em minmax(0,1fr) 3em}nav a{font-size:14px}.facts .num{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="currentColor"/></pattern></defs></svg>
+<nav><div class="wrap"><b><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="var(--pru)"/><rect x="8" y="1" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="15" y="1" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="1" y="8" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="8" y="8" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="15" y="8" width="6" height="6" fill="var(--pru)"/><rect x="1" y="15" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="8" y="15" width="6" height="6" fill="var(--pru)"/><rect x="15" y="15" width="6" height="6" fill="none" stroke="var(--car)" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Лабораторія IQ</b>
+<a href="index.html">← Усі тести</a><a href="#test">Тест</a><a href="#what">Що таке IQ</a><a href="#trends">Тренди</a><a href="#myths">Міфи</a><a href="#how">Як працюють тести</a><a href="#sources">Джерела</a></div></nav>
+
+<section class="band" id="test"><div class="wrap" id="stage"></div></section>
+
+<section class="band" id="what" style="border-top:1px solid var(--line)"><div class="wrap two">
+<div><h2>IQ — це не одне число, а спільний знаменник багатьох здібностей</h2>
+<p>Люди, які добре розв'язують один тип задач, зазвичай краще за середнє справляються й з іншими. Цю спільну складову психологи називають <b>загальним чинником g</b>. Сучасна модель Кеттелла — Горна — Керролла (CHC) розкладає інтелект на ширші здібності: флюїдне мислення, кристалізовані знання, робочу пам'ять, просторове мислення, швидкість обробки.</p>
+<p><b>Флюїдний інтелект</b> — уміння знаходити правила в новому, як у матрицях вище. <b>Кристалізований</b> — накопичені знання й словник. Вони старіють по-різному: флюїдні здібності починають знижуватися ще до 30, а кристалізовані зберігаються або навіть зростають до 60-х років.</p>
+<p class="note">Тест на цій сторінці зачіпає п'ять із цих здібностей: матриці, числові ряди, вербальні аналогії, просторове обертання, робочу пам'ять і швидкість.</p></div>
+<div><h3>Як змінюються здібності з віком</h3><div class="fig" id="ageFig" style="min-height:300px"><svg role="img" aria-label="Схема: флюїдний інтелект досягає піку в 20-х і знижується, кристалізований зростає до 60-х"></svg></div><p class="note">Схема за оглядами досліджень старіння (Harden, 2025; Stanford Center on Longevity), не реальні дані.</p></div>
+</div></section>
+
+<section class="band dark" id="trends"><div class="wrap two">
+<div class="fig" id="flynnFig" style="min-height:320px"><svg role="img" aria-label="Схема: середні бали норвезьких призовників зростали для народжених до 1975 року, потім почали знижуватися"></svg></div>
+<div><h2>Ефект Флінна: століття зростання — і розворот</h2>
+<p>Упродовж XX століття середні результати IQ-тестів у багатьох країнах зростали приблизно на 3 бали за десятиліття. Тестам доводилося регулярно «перенормовувати» шкалу, щоб середнє лишалося 100.</p>
+<p>У Норвегії, де тестують майже всіх призовників, бали зростали в чоловіків, народжених у 1962–1975 роках, а в народжених після 1975 почали падати. Падіння видно навіть між рідними братами, тож причина в середовищі, а не в генах (Bratsberg & Rogeberg, 2018).</p>
+<p>У США аналіз майже 400 тисяч дорослих за 2006–2018 роки показав зниження в трьох із чотирьох галузей; зросло лише просторове 3D-обертання (Dworak та ін., 2023). Новіша норвезька робота в PNAS (2026) пише, що спад почався раніше, ніж вважали: розширення освіти лише тимчасово його маскувало.</p>
+<p>Остаточних причин ніхто не назвав. Обговорюють зміни в освіті, читанні, екранному часі, харчуванні, а також те, що люди просто гірше справляються саме з форматом тестів.</p></div>
+</div></section>
+
+<section class="band" id="myths"><div class="wrap"><h2>Вісім поширених міфів</h2><div class="cols" id="mythList"></div></div></section>
+
+<section class="band" id="how" style="background:var(--pan)"><div class="wrap two">
+<div><h2>Як влаштований справжній тест</h2>
+<p><b>Нормування.</b> Бал IQ — це не відсоток правильних відповідей, а місце серед людей вашого віку. Тест дають тисячам учасників, і їхні результати перетворюють на шкалу із середнім 100 та стандартним відхиленням 15.</p>
+<p><b>Адаптивність.</b> Сучасні тести, як і цей, підлаштовують складність: після правильної відповіді наступне завдання важче, після помилки — легше. Так точніше вимірювання за менше питань.</p>
+<p><b>Відкриті банки завдань.</b> Науковці створюють відкриті набори матриць (MaRs-IB, ICAR), щоб результати можна було перевіряти й порівнювати. Завдання на цьому сайті генеруються заново для кожної спроби, тож їх неможливо завчити.</p>
+<p><b>Чого не вміє онлайн-тест.</b> Без нормування на репрезентативній вибірці й контролю умов будь-який сайт дає лише <i>орієнтовну</i> оцінку. Для діагностики потрібен психолог і стандартизований тест (WAIS, WISC).</p></div>
+<div><h3>Шкала IQ і частка людей</h3><div class="scroll"><table><thead><tr><th>Бал</th><th>Опис</th><th class="n">Нижче за цей бал</th></tr></thead><tbody id="scale"></tbody></table></div><p class="note">Для нормального розподілу із середнім 100 і стандартним відхиленням 15.</p></div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap"><h2>Джерела</h2><ol class="src">
+<li>Bratsberg B., Rogeberg O. Flynn effect and its reversal are both environmentally caused. <a href="https://www.pnas.org/doi/10.1073/pnas.1718793115">PNAS, 2018</a>.</li>
+<li>Educational expansion and the hidden reversal of the Flynn effect. <a href="https://pubmed.ncbi.nlm.nih.gov/42406966/">PNAS, 2026</a>.</li>
+<li>Dworak E., Revelle W., Condon D. Looking for Flynn effects in a recent online U.S. adult sample. <a href="https://news.northwestern.edu/stories/2023/03/americans-iq-scores-are-lower-in-some-areas-higher-in-one">Northwestern, 2023</a>.</li>
+<li>Harden K. P. Intelligence. <a href="https://oecs.mit.edu/pub/r4aze9cq">MIT Open Encyclopedia of Cognitive Science, 2025</a>.</li>
+<li>Fluid vs. crystallized intelligence. <a href="https://longevity.stanford.edu/fluid-v-crystalized-intelligence/">Stanford Center on Longevity</a>.</li>
+<li>Simons D. та ін. Do “brain-training” programs work? <a href="https://journals.sagepub.com/doi/10.1177/1529100616661983">Psychological Science in the Public Interest, 2016</a>.</li>
+<li>Ritchie S., Tucker-Drob E. How much does education improve intelligence? <a href="https://journals.sagepub.com/doi/10.1177/0956797618774253">Psychological Science, 2018</a>.</li>
+<li>Plomin R., Deary I. Genetics and intelligence differences: five special findings. <a href="https://www.nature.com/articles/mp2014105">Molecular Psychiatry, 2015</a>.</li>
+<li>Pietschnig J. та ін. Mozart effect–Shmozart effect: a meta-analysis. <a href="https://doi.org/10.1016/j.intell.2010.03.001">Intelligence, 2010</a>.</li>
+<li>Chierchia G. та ін. The matrix reasoning item bank (MaRs-IB). <a href="https://doaj.org/article/725d693c34b343eb98333acbc40518fa">Royal Society Open Science, 2019</a>.</li>
+</ol></div></section>
+
+<footer class="band"><div class="wrap"><p>Лабораторія IQ — освітній проєкт. Тест не нормований на репрезентативній вибірці і не є психологічною діагностикою; результат орієнтовний. Відповіді й історія спроб зберігаються лише у вашому браузері.</p></div></footer>
+
+<script src="assets/js/store.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=n=>Math.floor(Math.random()*n);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET='АБВГДЕ';
+
+/* ---------- матриці ---------- */
+function shp(t,x,y,s,f){
+  const st=`fill="${f}" stroke="currentColor" stroke-width="3" stroke-linejoin="round"`;
+  const poly=(n,a0)=>Array.from({length:n},(_,i)=>{const a=a0+i*2*Math.PI/n;return (x+s*Math.cos(a)).toFixed(1)+','+(y+s*Math.sin(a)).toFixed(1)}).join(' ');
+  if(t===0)return `<circle cx="${x}" cy="${y}" r="${s*.92}" ${st}/>`;
+  if(t===1)return `<rect x="${x-s*.8}" y="${y-s*.8}" width="${s*1.6}" height="${s*1.6}" ${st}/>`;
+  if(t===2)return `<polygon points="${poly(3,-Math.PI/2)}" ${st}/>`;
+  if(t===3)return `<polygon points="${poly(4,0)}" ${st}/>`;
+  return `<polygon points="${poly(6,0)}" ${st}/>`;
+}
+const POS={1:[[50,50]],2:[[29,50],[71,50]],3:[[50,27],[27,71],[73,71]]};
+const SIZE={1:25,2:17,3:15};
+const FILL=['none','url(#hat)','currentColor'];
+function cellSVG(c){return `<svg viewBox="0 0 100 100" aria-hidden="true">${POS[c.n].map(([x,y])=>shp(c.s,x,y,SIZE[c.n],FILL[c.f])).join('')}</svg>`}
+const key=c=>c.s+'-'+c.n+'-'+c.f;
+const RULES=['Форма змінюється за стовпцями.','Форма — за стовпцями, кількість — за рядками.','Форма — за стовпцями, кількість — за рядками, заливка повторюється по діагоналях.','У кожному рядку й стовпці кожна форма, кількість і заливка трапляються рівно один раз (латинський квадрат), форма зсувається по діагоналі.','Усі три ознаки утворюють латинські квадрати зі зсувом у різні боки.'];
+function genMatrix(L){
+  const S=shuf([0,1,2,3,4]).slice(0,3),N=shuf([1,2,3]),F=shuf([0,1,2]),k=R(3),kf=R(3);
+  const f=(r,c)=>{
+    if(L<=1)return{s:S[c],n:N[k],f:F[kf]};
+    if(L===2)return{s:S[c],n:N[r],f:F[kf]};
+    if(L===3)return{s:S[c],n:N[r],f:F[(r+c)%3]};
+    if(L===4)return{s:S[(r+c)%3],n:N[r],f:F[(r+2*c)%3]};
+    return{s:S[(r+2*c)%3],n:N[(2*r+c)%3],f:F[(r+c)%3]};
+  };
+  const cells=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push(f(r,c));
+  const ans=cells[8],seen=new Set([key(ans)]),opts=[ans];
+  if(L>=4){const g=cells[R(8)];if(!seen.has(key(g))){seen.add(key(g));opts.push(g)}}
+  let guard=0;
+  while(opts.length<6&&guard++<200){
+    const d={...ans},ch=L<=2?1+R(2):1;
+    for(let i=0;i<ch;i++){const a=R(3);if(a===0)d.s=R(5);else if(a===1)d.n=1+R(3);else d.f=R(3)}
+    if(!seen.has(key(d))){seen.add(key(d));opts.push(d)}
+  }
+  const order=shuf(opts.map((_,i)=>i));
+  return{cells,opts:order.map(i=>opts[i]),correct:order.indexOf(0),rule:RULES[Math.min(L,5)-1]};
+}
+function matrixHTML(m){return `<div class="mx">${m.cells.map((c,i)=>i===8?'<div class="q">?</div>':`<div>${cellSVG(c)}</div>`).join('')}</div>`}
+
+/* ---------- числові ряди ---------- */
+function genSeries(L){
+  let seq=[],ans,why;
+  const t=R(2);
+  if(L<=1){const a=1+R(9),d=2+R(8);seq=[0,1,2,3,4].map(i=>a+i*d);ans=a+5*d;why=`щоразу +${d}`}
+  else if(L===2){if(t){const a=1+R(4),q=2+R(2);seq=[0,1,2,3,4].map(i=>a*q**i);ans=a*q**5;why=`щоразу ×${q}`}else{const p=3+R(6),q=1+R(p-1);let x=10+R(20);seq=[x];for(let i=1;i<6;i++){x+=i%2?p:-q;seq.push(x)}ans=x+p;why=`по черзі +${p} та −${q}`}}
+  else if(L===3){if(t){let x=1+R(10),d=1+R(3);seq=[x];for(let i=0;i<5;i++){x+=d+i;seq.push(x)}ans=x+d+5;why='різниця щоразу зростає на 1'}else{const k=1+R(3),b=R(5);seq=[0,1,2,3,4].map(i=>(i+k)**2+b);ans=(5+k)**2+b;why=`квадрати чисел${b?` плюс ${b}`:''}`}}
+  else if(L===4){if(t){const a=1+R(9),d1=2+R(5),b=20+R(20),d2=-(1+R(4));seq=[];for(let i=0;i<3;i++)seq.push(a+i*d1,b+i*d2);ans=a+3*d1;why=`два переплетені ряди: +${d1} і ${d2}`}else{const m=R(2)?1:-1;let x=2+R(4);seq=[x];for(let i=0;i<4;i++){x=2*x+m;seq.push(x)}ans=2*x+m;why=`кожне число ×2 ${m>0?'+':'−'} 1`}}
+  else{const v=R(3);if(v===0){let a=1+R(4),b=a+1+R(4);seq=[a,b];for(let i=0;i<4;i++){[a,b]=[b,a+b];seq.push(b)}ans=a+b;why='кожне число — сума двох попередніх'}else if(v===1){let x=1+R(4);seq=[x];for(let i=0;i<5;i++){x=i%2?x+3:x*2;seq.push(x)}ans=x*2;why='по черзі ×2 та +3'}else{const b=R(3);seq=[1,2,3,4,5].map(i=>i**3-b);ans=216-b;why=`куби чисел${b?` мінус ${b}`:''}`}}
+  const last=seq[seq.length-1]-seq[seq.length-2],c=new Set([ans]),opts=[ans];
+  for(const v of shuf([ans+1,ans-1,ans+2,ans-2,ans+last,ans-last,ans+10,ans-10,seq[seq.length-1]+last]))if(opts.length<5&&!c.has(v)){c.add(v);opts.push(v)}
+  const order=shuf(opts.map((_,i)=>i));
+  return{seq,opts:order.map(i=>opts[i]),correct:order.indexOf(0),why};
+}
+
+/* ---------- вербальні завдання ---------- */
+const VERB=[
+[1,'Гарячий : холодний = високий : ?',['низький','довгий','теплий','великий']],
+[1,'Риба : вода = птах : ?',['повітря','гніздо','крило','дерево']],
+[1,'Яке слово зайве?',['морква','яблуко','груша','слива']],
+[1,'Ранок : вечір = початок : ?',['кінець','день','середина','час']],
+[2,'Лікар : лікарня = вчитель : ?',['школа','урок','учень','книга']],
+[2,'Яке слово зайве?',['флейта','скрипка','віолончель','контрабас']],
+[2,'Сторінка : книга = цеглина : ?',['стіна','глина','будівельник','дах']],
+[2,'Годинник : час = термометр : ?',['температура','градус','ртуть','погода']],
+[3,'Яке слово зайве?',['Місяць','Меркурій','Венера','Марс']],
+[3,'Насіння : дерево = ікринка : ?',['риба','вода','ікра','луска']],
+[3,'Скульптор : мармур = гончар : ?',['глина','круг','ваза','піч']],
+[3,'Слово : речення = нота : ?',['мелодія','звук','скрипка','ключ']],
+[4,'Сміливий : боягузливий = щедрий : ?',['скупий','багатий','добрий','бідний']],
+[4,'Яке слово зайве?',['коло','ромб','квадрат','трапеція']],
+[4,'Ескіз : картина = чернетка : ?',['рукопис','олівець','папір','помилка']],
+[4,'Позика : борг = обіцянка : ?',['зобов’язання','слово','довіра','брехня']],
+[5,'Ефемерний : тривкий = поверховий : ?',['ґрунтовний','мілкий','швидкий','легкий']],
+[5,'Какофонія : гармонія = хаос : ?',['порядок','шум','безлад','всесвіт']],
+[5,'Емпіричний : досвід = апріорний : ?',['розум','факт','експеримент','звичка']],
+[5,'Яке слово зайве?',['ретроспектива','прогноз','передбачення','перспектива']]
+];
+function genVerbal(L,used){
+  let best=null;
+  VERB.forEach((v,i)=>{if(used.has('v'+i))return;const d=Math.abs(v[0]-L);if(!best||d<best.d||(d===best.d&&Math.random()<.5))best={d,i}});
+  const v=VERB[best.i];used.add('v'+best.i);
+  const order=shuf([0,1,2,3]);
+  return{q:v[1],opts:order.map(i=>v[2][i]),correct:order.indexOf(0)};
+}
+
+/* ---------- просторове обертання ---------- */
+const norm=cs=>{const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
+const K=cs=>norm(cs).map(c=>c.join(',')).join(';');
+const rot=cs=>cs.map(([x,y])=>[y,-x]);
+const mir=cs=>cs.map(([x,y])=>[-x,y]);
+const rotN=(cs,n)=>{let r=cs;for(let i=0;i<n;i++)r=rot(r);return norm(r)};
+function polyomino(n){
+  for(;;){
+    const cs=[[0,0]],has=new Set(['0,0']);
+    while(cs.length<n){const [x,y]=cs[R(cs.length)],[dx,dy]=[[1,0],[-1,0],[0,1],[0,-1]][R(4)],k=(x+dx)+','+(y+dy);if(!has.has(k)){has.add(k);cs.push([x+dx,y+dy])}}
+    const rs=new Set([0,1,2,3].map(i=>K(rotN(cs,i))));
+    if(rs.size===4&&![0,1,2,3].some(i=>rs.has(K(rotN(mir(cs),i)))))return norm(cs);
+  }
+}
+function polySVG(cs){const w=Math.max(...cs.map(c=>c[0]))+1,h=Math.max(...cs.map(c=>c[1]))+1,u=84/Math.max(w,h),ox=(100-w*u)/2,oy=(100-h*u)/2;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${cs.map(([x,y])=>`<rect x="${(ox+x*u).toFixed(1)}" y="${(oy+y*u).toFixed(1)}" width="${u.toFixed(1)}" height="${u.toFixed(1)}" fill="currentColor" fill-opacity=".85" stroke="var(--bg)" stroke-width="2"/>`).join('')}</svg>`}
+function genSpatial(L){
+  const n=Math.min(4+L,9),base=polyomino(n),total=L>=3?6:4;
+  const rs=new Set([0,1,2,3].map(i=>K(rotN(base,i))));
+  const opts=[rotN(base,1+R(3))],seen=new Set([K(opts[0])]);
+  for(const i of shuf([0,1,2,3])){const m=rotN(mir(base),i);if(!seen.has(K(m))&&opts.length<total){seen.add(K(m));opts.push(m)}}
+  let guard=0;
+  while(opts.length<total&&guard++<300){const c=base.map(p=>[...p]),j=R(c.length),[x,y]=c[R(c.length)],[dx,dy]=[[1,0],[-1,0],[0,1],[0,-1]][R(4)];
+    if(c.some(p=>p[0]===x+dx&&p[1]===y+dy))continue;c.splice(j,1,[x+dx,y+dy]);
+    const s=new Set(c.map(p=>p.join(',')));if(s.size!==c.length)continue;
+    const adj=c.every(p=>c.length<2||c.some(q=>Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])===1));
+    const k=K(rotN(c,R(4)));if(adj&&!rs.has(k)&&!seen.has(k)){seen.add(k);opts.push(norm(rotN(c,R(4))))}}
+  const order=shuf(opts.map((_,i)=>i));
+  return{base,opts:order.map(i=>opts[i]),correct:order.indexOf(0)};
+}
+
+/* ---------- тест ---------- */
+const DOM={mat:{n:'Матриці',h:'Знайдіть правило і виберіть фігуру замість «?».',t:60},ser:{n:'Числові ряди',h:'Яке число йде далі?',t:45},ver:{n:'Вербальне мислення',h:'Виберіть найкращу відповідь.',t:30},spa:{n:'Просторове обертання',h:'Яка фігура — це та сама, лише повернута (не віддзеркалена)?',t:40},mem:{n:'Робоча пам’ять',h:'Запам’ятайте порядок клітинок, потім натисніть їх у тому ж порядку.',t:0},spd:{n:'Швидкість обробки',h:'Чи є в нижньому ряду хоч один із двох синіх символів? Відповідайте якомога швидше.',t:25}};
+const ORDER=['mat','ser','ver','spa','mem'];
+const stage=$('#stage');
+let S=null,tok=0,raf=0;
+
+function intro(){
+  cancelAnimationFrame(raf);tok++;
+  stage.innerHTML=`<div class="hero"><div>
+  <h1>Перевірте, як ви мислите, — і дізнайтеся, що насправді вимірює IQ</h1>
+  <p class="lead" style="margin-top:16px">Адаптивний тест на шість здібностей: завдання стають важчими після правильних відповідей і легшими після помилок. Кожна спроба генерується заново.</p>
+  <div class="facts"><div><div class="num">21</div><span>етап</span></div><div><div class="num">≈15 хв</div><span>тривалість</span></div><div><div class="num">6</div><span>здібностей</span></div></div>
+  <div class="row2" style="justify-content:flex-start"><button class="btn pri" id="go">Почати тест</button><a class="btn" href="#what" style="display:inline-flex;align-items:center;text-decoration:none">Спершу прочитати</a></div>
+  <p class="note" style="margin-top:14px">Клавіші 1–6 вибирають варіант. Результат орієнтовний, ненормований.</p>
+  <div id="histBox" class="hist"></div></div>
+  <div class="plate"><div class="cap"><span>Тренувальна матриця, розв'яжіть просто зараз</span><button class="btn" id="newS" style="min-height:36px;padding:0 12px;font-size:14px">Інша задача</button></div><div id="sample"></div></div></div>`;
+  $('#go').onclick=start;$('#newS').onclick=sample;sample();renderHist();
+}
+function sample(){
+  const m=genMatrix(2),box=$('#sample');
+  box.innerHTML=matrixHTML(m)+`<div class="opts">${m.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-label="Варіант ${LET[i]}"><i>${LET[i]}</i>${cellSVG(o)}</button>`).join('')}</div><div class="fb">Яка фігура пропущена?</div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));box.querySelectorAll('.opt')[m.correct].classList.add('ok');if(i!==m.correct)b.classList.add('bad');box.querySelector('.fb').textContent=(i===m.correct?'Правильно. ':`Ні, правильна відповідь — ${LET[m.correct]}. `)+m.rule});
+}
+function start(){
+  const plan=[];for(let r=0;r<4;r++)plan.push(...ORDER);plan.push('spd');
+  S={i:0,plan,lvl:{mat:2,ser:2,ver:2,spa:2,mem:2},rec:{mat:[],ser:[],ver:[],spa:[],mem:[]},used:new Set(),spd:null,t0:Date.now()};
+  show();$('#test').scrollIntoView();
+}
+function frame(d,body){
+  const pct=S.i/S.plan.length*100;
+  stage.innerHTML=`<div class="test"><div class="thead"><h2>${DOM[d].n}</h2><span class="hint">Етап ${S.i+1} з ${S.plan.length}${d!=='spd'?` · рівень ${S.lvl[d]} з 5`:''}</span></div>
+  <div class="prog"><b style="width:${pct}%"></b></div><div class="timer"><b id="tb" style="width:0"></b></div>
+  <p class="hint">${DOM[d].h}</p>${body}<div class="row2" style="justify-content:space-between;margin-top:22px"><button class="btn" id="quit">Перервати</button><span class="hint" id="tl"></span></div></div>`;
+  $('#quit').onclick=()=>{intro()};
+}
+function timer(sec,onEnd){
+  const my=++tok,t0=performance.now();
+  const step=now=>{if(my!==tok)return;const e=(now-t0)/1000,tb=$('#tb'),tl=$('#tl');if(tb)tb.style.width=Math.min(100,e/sec*100)+'%';if(tl)tl.textContent=`Залишилось ${Math.max(0,Math.ceil(sec-e))} с`;if(e>=sec){tok++;onEnd();return}raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function choice(d,item,optsHTML,cls){
+  const box=stage.querySelector('.opts');
+  const pick=i=>{if(!S||box.dataset.done)return;box.dataset.done=1;tok++;const b=box.children[i];if(b)b.classList.add('ok');setTimeout(()=>answer(d,i===item.correct),220)};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  S.keys=e=>{const n=+e.key;if(n>=1&&n<=box.children.length)pick(n-1)};
+  timer(DOM[d].t,()=>pick(-1));
+}
+const optBtns=(arr,f,cls='')=>`<div class="opts ${cls}">${arr.map((o,i)=>`<button class="opt ${f?'':'txt'}" data-i="${i}"><i>${i+1}</i>${f?f(o):esc(o)}</button>`).join('')}</div>`;
+function show(){
+  S.keys=null;
+  const d=S.plan[S.i];if(!d)return finish();
+  const L=S.lvl[d];
+  if(d==='mat'){const m=genMatrix(L);frame(d,`<div class="plate" style="margin-top:10px">${matrixHTML(m)}${optBtns(m.opts,cellSVG)}</div>`);choice(d,m)}
+  else if(d==='ser'){const s=genSeries(L);frame(d,`<div class="stem">${s.seq.join(', ')}, ?</div>${optBtns(s.opts,null,'c5')}`);choice(d,s)}
+  else if(d==='ver'){const v=genVerbal(L,S.used);frame(d,`<div class="stem">${esc(v.q)}</div>${optBtns(v.opts,null,'c4')}`);choice(d,v)}
+  else if(d==='spa'){const p=genSpatial(L);frame(d,`<div class="poly"><div class="opt" style="cursor:default;border-color:var(--pru)">${polySVG(p.base)}</div></div>${optBtns(p.opts,polySVG,p.opts.length===4?'c4':'')}`);choice(d,p)}
+  else if(d==='mem')memory(L);
+  else speed();
+}
+function answer(d,ok){
+  S.rec[d].push({l:S.lvl[d],ok});
+  S.lvl[d]=Math.max(1,Math.min(5,S.lvl[d]+(ok?1:-1)));
+  S.i++;show();
+}
+function memory(L){
+  const g=L<=2?3:4,len=L+2,seq=[];
+  while(seq.length<len){const c=R(g*g);if(seq[seq.length-1]!==c)seq.push(c)}
+  frame('mem',`<div class="grid" style="grid-template-columns:repeat(${g},minmax(0,1fr))">${Array.from({length:g*g},(_,i)=>`<button class="cell" data-i="${i}" aria-label="Клітинка ${i+1}" disabled></button>`).join('')}</div><p class="hint" id="mh" style="text-align:center">Дивіться… послідовність із ${len} клітинок</p>`);
+  const cells=[...stage.querySelectorAll('.cell')],my=++tok;let k=0;
+  const flash=()=>{if(my!==tok)return;if(k>=seq.length){$('#mh').textContent='Ваша черга: натисніть клітинки в тому ж порядку';cells.forEach(c=>c.disabled=false);return}
+    const c=cells[seq[k]];c.classList.add('on');setTimeout(()=>{c.classList.remove('on');k++;setTimeout(flash,260)},650)};
+  setTimeout(flash,700);
+  const got=[];
+  cells.forEach(c=>c.onclick=()=>{if(my!==tok)return;const i=+c.dataset.i;got.push(i);c.classList.add('pick');setTimeout(()=>c.classList.remove('pick'),220);
+    if(got[got.length-1]!==seq[got.length-1]){tok++;setTimeout(()=>answer('mem',false),300)}else if(got.length===seq.length){tok++;setTimeout(()=>answer('mem',true),300)}});
+}
+const SYM=['◆','▲','●','■','★','✚','◐','⬢','▼','◑','✦','⬟'];
+function speed(){
+  frame('spd',`<div class="sym tg" id="tg"></div><div class="sym" id="sr"></div><div class="row2"><button class="btn pri" id="yes">Так (←)</button><button class="btn" id="no">Ні (→)</button></div><p class="hint" style="text-align:center" id="sc"></p>`);
+  let right=0,wrong=0,has=false;
+  const next=()=>{const t=shuf([...SYM]).slice(0,2),rest=SYM.filter(s=>!t.includes(s));has=Math.random()<.5;const row=shuf([...rest]).slice(0,5);if(has)row[R(5)]=t[R(2)];
+    $('#tg').innerHTML=t.map(s=>`<span>${s}</span>`).join('');$('#sr').innerHTML=row.map(s=>`<span>${s}</span>`).join('');$('#sc').textContent=`Правильно: ${right}`};
+  const ans=v=>{if(v===has)right++;else wrong++;next()};
+  $('#yes').onclick=()=>ans(true);$('#no').onclick=()=>ans(false);
+  S.keys=e=>{if(e.key==='ArrowLeft')ans(true);if(e.key==='ArrowRight')ans(false)};
+  next();timer(DOM.spd.t,()=>{S.spd={right,wrong};S.keys=null;S.i++;show()});
+}
+document.addEventListener('keydown',e=>{if(S&&S.keys&&!e.repeat)S.keys(e)});
+
+/* ---------- результат ---------- */
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const pct=iq=>50*(1+erf((iq-100)/15/Math.SQRT2));
+const BAND=[[130,'Дуже високий'],[120,'Високий'],[110,'Вище середнього'],[90,'Середній'],[80,'Нижче середнього'],[0,'Низький']];
+const band=iq=>BAND.find(b=>iq>=b[0])[1];
+function theta(rec){if(!rec.length)return 0;return Math.max(0,Math.min(6,rec.reduce((s,r)=>s+(r.ok?r.l+.5:r.l-1.5),0)/rec.length))}
+function finish(){
+  tok++;
+  const th={};ORDER.forEach(d=>th[d]=theta(S.rec[d]));
+  const sp=S.spd||{right:0,wrong:0};th.spd=Math.max(0,Math.min(6,(sp.right-sp.wrong)/3));
+  const all=Object.values(th),m=all.reduce((a,b)=>a+b,0)/all.length;
+  const iq=Math.round(Math.max(60,Math.min(145,100+(m-2.5)*13)));
+  const p=pct(iq),mins=Math.round((Date.now()-S.t0)/60000);
+  const keys=[...ORDER,'spd'],best=keys.reduce((a,b)=>th[b]>th[a]?b:a),low=keys.reduce((a,b)=>th[b]<th[a]?b:a);
+  const entry={date:new Date().toLocaleString('uk-UA',{dateStyle:'medium',timeStyle:'short'}),iq,th};
+  let hist=[];try{hist=JSON.parse(localStorage.getItem('iqlab-history')||'[]');hist.push(entry);localStorage.setItem('iqlab-history',JSON.stringify(hist.slice(-20)))}catch(e){}
+  try{LabStore.add({test:'iq',value:iq,label:band(iq),level:'info',details:{th}})}catch(e){}
+  const txt=`Лабораторія IQ: орієнтовно ${iq} (${band(iq)}, вище ніж приблизно ${p.toFixed(0)}% людей). Найсильніше: ${DOM[best].n}.`;
+  stage.innerHTML=`<div class="res"><div><p class="hint">Ваш орієнтовний результат</p><div class="num big">${iq}</div><h2 style="margin-top:8px">Рівень: ${band(iq).toLowerCase()}</h2>
+  <p>Це вище, ніж приблизно в <b>${p.toFixed(0)}%</b> людей, якби шкала була нормована. Тривалість: ${mins} хв.</p>
+  <p>Найсильніша сторона — <b>${DOM[best].n.toLowerCase()}</b>; найбільший простір для розвитку — <b>${DOM[low].n.toLowerCase()}</b>.</p>
+  <p class="note">Бал розраховано з рівня складності, якого ви досягли в кожній здібності. Він не нормований на вибірці людей і не є діагнозом.</p>
+  <div class="row2" style="justify-content:flex-start"><button class="btn pri" id="again">Пройти ще раз</button><button class="btn" id="copy">Копіювати результат</button></div><p class="note" id="cmsg"></p></div>
+  <div><div class="fig" id="bell"><svg role="img" aria-label="Ваш бал на кривій нормального розподілу"></svg></div>
+  <div class="bars" style="margin-top:14px">${keys.map(d=>`<div><span>${DOM[d].n}</span><s><b style="width:${(th[d]/6*100).toFixed(0)}%"></b></s><em>${th[d].toFixed(1)}</em></div>`).join('')}</div><p class="note">Шкала здібностей 0–6: досягнутий рівень складності з поправкою на точність.</p></div></div>`;
+  $('#again').onclick=start;
+  $('#copy').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>$('#cmsg').textContent='Скопійовано.',()=>$('#cmsg').textContent=txt)};
+  drawBell($('#bell svg'),iq);S=null;
+}
+function renderHist(){
+  let h=[];try{h=JSON.parse(localStorage.getItem('iqlab-history')||'[]')}catch(e){}
+  const box=$('#histBox');if(!box)return;
+  box.innerHTML=h.length?`<p style="margin-top:18px"><b>Ваші попередні спроби:</b> ${h.slice(-5).reverse().map(x=>`${esc(x.date)} — <b>${+x.iq}</b>`).join(' · ')}</p>`:'';
+}
+
+/* ---------- графіки ---------- */
+function watch(svg,draw){if(!svg)return;const ro=new ResizeObserver(()=>draw());ro.observe(svg.parentElement)}
+function drawBell(svg,iq){
+  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m={l:16,r:16,t:30,b:30},x=v=>m.l+(v-55)/90*(W-m.l-m.r),y=v=>H-m.b-v*(H-m.t-m.b);
+    const f=v=>Math.exp(-(((v-100)/15)**2)/2);let p='',a='';for(let v=55;v<=145;v++){p+=(v===55?'M':'L')+x(v).toFixed(1)+','+y(f(v)).toFixed(1)}
+    for(let v=55;v<=iq;v++)a+=(v===55?'M':'L')+x(v).toFixed(1)+','+y(f(v)).toFixed(1);a+=`L${x(iq)},${y(0)}L${x(55)},${y(0)}Z`;
+    const ticks=(W<520?[70,100,130]:[55,70,85,100,115,130,145]).map(v=>`<text x="${x(v)}" y="${H-8}" text-anchor="middle">${v}</text>`).join('');
+    svg.innerHTML=`<path d="${a}" fill="var(--pru)" fill-opacity=".18"/><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="${x(iq)}" x2="${x(iq)}" y1="${m.t-6}" y2="${y(0)}" stroke="var(--car)" stroke-width="3"/><text x="${x(iq)}" y="${m.t-12}" text-anchor="middle" style="fill:var(--car);font-weight:600">ви: ${iq}</text><line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>${ticks}`};
+  watch(svg,draw);draw();
+}
+function lineChart(svg,{xs,series,xlab,note}){
+  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const m={l:14,r:W<520?14:150,t:24,b:34},x0=xs[0],x1=xs[xs.length-1];
+    const all=series.flatMap(s=>s.v),lo=Math.min(...all),hi=Math.max(...all);
+    const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-lo)/(hi-lo||1)*(H-m.t-m.b);
+    let out=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="currentColor" stroke-opacity=".35"/>`;
+    xlab.filter((_,i)=>W>=520||i%2===0).forEach(([v,t])=>out+=`<text x="${X(v)}" y="${H-12}" text-anchor="middle">${t}</text>`);
+    series.forEach(s=>{const d=s.v.map((v,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+','+Y(v).toFixed(1)).join('');const li=s.v.length-1;
+      out+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="3.5" stroke-linecap="round"/>`;
+      out+=W<520?`<text x="${X(xs[s.li??li])}" y="${Y(s.v[s.li??li])-12}" text-anchor="middle" style="fill:${s.c};font-weight:600">${s.n}</text>`:`<text x="${X(xs[li])+8}" y="${Y(s.v[li])+4}" style="fill:${s.c};font-weight:600">${s.n}</text>`});
+    if(note)out+=note(X,Y,W,H);
+    svg.innerHTML=out};
+  watch(svg,draw);draw();
+}
+const ages=[20,25,30,35,40,45,50,55,60,65,70,75,80];
+lineChart($('#ageFig svg'),{xs:ages,xlab:[[20,'20'],[30,'30'],[40,'40'],[50,'50'],[60,'60'],[70,'70'],[80,'80 років']],series:[
+  {n:'флюїдний',c:'var(--car)',v:[98,100,98,95,92,88,84,80,76,71,66,61,55],li:1},
+  {n:'кристалізований',c:'var(--pru)',v:[78,83,87,90,93,95,97,98,99,98,96,93,89],li:8}]});
+const yrs=[1950,1955,1960,1962,1965,1970,1975,1980,1985,1991];
+lineChart($('#flynnFig svg'),{xs:yrs,xlab:[[1950,'1950'],[1960,'1960'],[1970,'1970'],[1975,'1975'],[1980,'1980'],[1991,'1991 р.н.']],series:[
+  {n:'середній бал',c:'#ffffff',v:[92,94,96,97,98,99.5,100.5,99.5,98,96.5],li:6}],
+  note:(X,Y)=>`<line x1="${X(1975)}" x2="${X(1975)}" y1="${Y(100.5)+8}" y2="${Y(92)}" stroke="#ff8a93" stroke-dasharray="4 4"/><text x="${X(1975)+8}" y="${Y(92)-4}" style="fill:#ffb3b9">розворот</text>`});
+
+/* ---------- міфи й шкала ---------- */
+const MYTHS=[
+['IQ задається при народженні й не змінюється','Неправда','Кожен додатковий рік освіти дає приблизно 1–5 балів (Ritchie & Tucker-Drob, 2018), а ефект Флінна показав, що середні бали цілих поколінь рухаються на десяток балів.'],
+['Тренажери мозку підвищують інтелект','Не підтверджено','Вправи покращують результат саме у вправі, але майже не переносяться на інші задачі й загальний IQ (Simons та ін., 2016).'],
+['Музика Моцарта робить розумнішим','Не відтворюється','Метааналіз майже 40 досліджень не знайшов надійного ефекту (Pietschnig та ін., 2010).'],
+['«Спадковий» означає «незмінний»','Плутанина','Спадковість описує різницю між людьми в певному середовищі. Вона навіть зростає з віком — приблизно від 20% у дитинстві до 60–80% у дорослих (Plomin & Deary, 2015), — але середовище все одно зсуває середні бали.'],
+['Онлайн-тест покаже мій точний IQ','Неправда','Без нормування на вибірці, контролю часу й умов результат лише орієнтовний. Цей сайт теж.'],
+['IQ вимірює все, що важливо','Перебільшення','IQ добре передбачає успішність у навчанні й складній роботі, але не вимірює творчість, мудрість, емоційні чи практичні вміння.'],
+['Ми з кожним поколінням розумнішаємо','Вже ні','У кількох країнах зростання змінилося спадом: у Норвегії — для народжених після 1975, у США — у більшості галузей тестів після 2006.'],
+['У Ейнштейна був IQ 160','Вигадка','Немає жодних свідчень, що Ейнштейн коли-небудь проходив IQ-тест. Цифри для відомих людей зазвичай — оцінки журналістів.']];
+$('#mythList').innerHTML=MYTHS.map(m=>`<div class="myth"><small>${m[1]}</small><b>${m[0]}</b><p>${m[2]}</p></div>`).join('');
+$('#scale').innerHTML=[[70,'Значно нижче середнього'],[85,'Нижче середнього'],[100,'Середнє'],[115,'Вище середнього'],[130,'Значно вище середнього'],[145,'Винятково високий']].map(([v,t])=>`<tr><td class="n">${v}</td><td>${t}</td><td class="n">${pct(v)<99?pct(v).toFixed(0):pct(v).toFixed(1)}%</td></tr>`).join('');
+
+intro();
+}
+</script>
+</body>
+</html>

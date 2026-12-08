@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мої результати — Лабораторія</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <h1>Мої результати</h1>
+  <p class="lead">Результати, які ви зберегли на цьому пристрої. Вони не надсилаються в інтернет і не видні нікому, крім тих, хто користується цим браузером.</p>
+  <div class="row no-print" style="margin:16px 0">
+    <button class="btn sm" id="export">Завантажити копію (файл)</button>
+    <label class="btn sm" style="cursor:pointer">Відновити з файлу<input type="file" id="import" accept=".json,application/json" hidden></label>
+    <button class="btn sm" id="clear">Видалити все</button>
+  </div>
+  <p class="note" id="msg"></p>
+  <div id="list"></div>
+</div></main>
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/instruments.js"></script>
+<script>
+(function () {
+  const { INSTRUMENTS } = LabInstruments;
+  const list = document.getElementById('list');
+  const msg = (t) => (document.getElementById('msg').textContent = t);
+  const title = (t) => (t === 'iq' ? 'Тест IQ' : INSTRUMENTS[t] ? INSTRUMENTS[t].title : t);
+
+  function render() {
+    const rows = LabStore.all();
+    if (!rows.length) {
+      list.innerHTML = '<div class="notice"><p style="margin:0">Збережених результатів поки немає. <a href="index.html">Обрати тест</a></p></div>';
+      return;
+    }
+    list.innerHTML = `<table class="hist"><thead><tr><th>Дата</th><th>Тест</th><th>Бал</th><th>Висновок</th><th class="no-print"></th></tr></thead><tbody>
+      ${rows
+        .map((r) => {
+          const d = new Date(r.date).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+          const v = r.value === null || r.value === undefined ? '—' : r.max ? `${r.value} з ${r.max}` : r.value;
+          return `<tr><td>${esc(d)}</td><td><a href="${r.test === 'iq' ? 'iq.html' : 'test.html?t=' + encodeURIComponent(r.test)}">${esc(title(r.test))}</a></td>
+            <td>${esc(v)}</td><td class="lvl ${esc(r.level || '')}">${esc(r.label || '')}</td>
+            <td class="no-print"><button class="btn sm" data-del="${esc(r.id)}" aria-label="Видалити запис">Видалити</button></td></tr>`;
+        })
+        .join('')}</tbody></table>`;
+    list.querySelectorAll('[data-del]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          LabStore.remove(b.dataset.del);
+          render();
+          msg('Запис видалено.');
+        })
+    );
+  }
+
+  document.getElementById('export').onclick = () => {
+    const blob = new Blob([LabStore.exportJson()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'laboratoriia-rezultaty-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    msg('Файл збережено. Зберігайте його в надійному місці: у ньому ваші відповіді.');
+  };
+  document.getElementById('import').onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const n = LabStore.importJson(await f.text());
+      render();
+      msg(n ? `Відновлено записів: ${n}.` : 'Нових записів у файлі не знайдено.');
+    } catch (err) {
+      msg('Не вдалося прочитати файл: ' + err.message);
+    }
+    e.target.value = '';
+  };
+  document.getElementById('clear').onclick = () => {
+    if (confirm('Видалити всі збережені результати з цього пристрою? Цю дію не можна скасувати.')) {
+      LabStore.clear();
+      render();
+      msg('Усі результати видалено.');
+    }
+  };
+  render();
+})();
+</script>
+</body>
+</html>
