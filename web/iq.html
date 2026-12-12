@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лабораторія IQ</title>
+<title>Тест на мислення (орієнтовний IQ) — Пізнай себе</title>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <style>
 /* VOICE everyday-learning: точний, спокійний, як науковий посібник із живим тестом
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 @media(max-width:600px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.bars div{grid-template-columns:8.5em minmax(0,1fr) 3em}nav a{font-size:14px}.facts .num{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* ---- шкіра «хайтек», спільна з рештою Лабораторії ---- */
+/* ---- шкіра «хайтек», спільна з рештою сайту «Пізнай себе» ---- */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#070912;--ink:#eef1ff;--mut:#97a0c3;--line:rgba(140,160,255,.18);--pan:rgba(18,24,48,.6);--car:#f472b6;--pru:#22d3ee;--pruF:#123a52;--onP:#070912}
 body{font-family:Manrope,'Segoe UI',system-ui,sans-serif;background:#070912}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 15% 0%,rgba(139,92,246,.28),transparent 70%),radial-gradient(ellipse 50% 45% at 100% 35%,rgba(34,211,238,.16),transparent 70%),linear-gradient(rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(120,140,255,.05) 1px,transparent 1px) 0 0/44px 44px}
@@ -108,9 +108,10 @@ nav{background:rgba(7,9,18,.72)!important}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="currentColor"/></pattern></defs></svg>
-<nav><div class="wrap"><b><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="var(--pru)"/><rect x="8" y="1" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="15" y="1" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="1" y="8" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="8" y="8" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="15" y="8" width="6" height="6" fill="var(--pru)"/><rect x="1" y="15" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="8" y="15" width="6" height="6" fill="var(--pru)"/><rect x="15" y="15" width="6" height="6" fill="none" stroke="var(--car)" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Лабораторія IQ</b>
+<nav><div class="wrap"><b><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="6" height="6" fill="var(--pru)"/><rect x="8" y="1" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="15" y="1" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="1" y="8" width="6" height="6" fill="var(--pru)" opacity=".55"/><rect x="8" y="8" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="15" y="8" width="6" height="6" fill="var(--pru)"/><rect x="1" y="15" width="6" height="6" fill="var(--pru)" opacity=".3"/><rect x="8" y="15" width="6" height="6" fill="var(--pru)"/><rect x="15" y="15" width="6" height="6" fill="none" stroke="var(--car)" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>Пізнай себе</b>
 <a href="index.html">← Усі тести</a><a href="#test">Тест</a><a href="#what">Що таке IQ</a><a href="#trends">Тренди</a><a href="#myths">Міфи</a><a href="#how">Як працюють тести</a><a href="#sources">Джерела</a></div></nav>
 
+<div style="background:rgba(250,204,21,.08);border-bottom:1px solid rgba(250,204,21,.25);font-size:13.5px;padding:8px max(5vw,18px)"><b style="color:#facc15">Не професійний тест.</b> Бал IQ тут орієнтовний: тест не нормований на вибірці людей і не замінює тестування психологом. Для інтересу й тренування, не для навчання, роботи чи медичних рішень.</div>
 <section class="band" id="test"><div class="wrap" id="stage"></div></section>
 
 <section class="band" id="what" style="border-top:1px solid var(--line)"><div class="wrap two">
@@ -154,7 +155,7 @@ nav{background:rgba(7,9,18,.72)!important}
 <li>Chierchia G. та ін. The matrix reasoning item bank (MaRs-IB). <a href="https://doaj.org/article/725d693c34b343eb98333acbc40518fa">Royal Society Open Science, 2019</a>.</li>
 </ol></div></section>
 
-<footer class="band"><div class="wrap"><p>Лабораторія IQ — освітній проєкт. Тест не нормований на репрезентативній вибірці і не є психологічною діагностикою; результат орієнтовний. Відповіді й історія спроб зберігаються лише у вашому браузері.</p></div></footer>
+<footer class="band"><div class="wrap"><p>Пізнай себе — пізнавальний проєкт, не професійний тест. Тест не нормований на репрезентативній вибірці і не є психологічною діагностикою; результат орієнтовний. Відповіді й історія спроб зберігаються лише у вашому браузері.</p></div></footer>
 
 <script src="assets/js/store.js"></script>
 <script>
@@ -387,7 +388,7 @@ function finish(){
   const entry={date:new Date().toLocaleString('uk-UA',{dateStyle:'medium',timeStyle:'short'}),iq,th};
   let hist=[];try{hist=JSON.parse(localStorage.getItem('iqlab-history')||'[]');hist.push(entry);localStorage.setItem('iqlab-history',JSON.stringify(hist.slice(-20)))}catch(e){}
   try{LabStore.add({test:'iq',value:iq,label:band(iq),level:'info',details:{th}})}catch(e){}
-  const txt=`Лабораторія IQ: орієнтовно ${iq} (${band(iq)}, вище ніж приблизно ${p.toFixed(0)}% людей). Найсильніше: ${DOM[best].n}.`;
+  const txt=`Пізнай себе, тест на мислення: орієнтовно ${iq} (${band(iq)}, вище ніж приблизно ${p.toFixed(0)}% людей). Найсильніше: ${DOM[best].n}.`;
   stage.innerHTML=`<div class="res"><div><p class="hint">Ваш орієнтовний результат</p><div class="num big">${iq}</div><h2 style="margin-top:8px">Рівень: ${band(iq).toLowerCase()}</h2>
   <p>Це вище, ніж приблизно в <b>${p.toFixed(0)}%</b> людей, якби шкала була нормована. Тривалість: ${mins} хв.</p>
   <p>Найсильніша сторона — <b>${DOM[best].n.toLowerCase()}</b>; найбільший простір для розвитку — <b>${DOM[low].n.toLowerCase()}</b>.</p>

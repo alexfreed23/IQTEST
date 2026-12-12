@@ -1,4 +1,4 @@
-/* Лабораторія — хайтек: темний фон, неонові градієнти, скляні панелі, сітка, м'які анімації.
+/* Пізнай себе — хайтек: темний фон, неонові градієнти, скляні панелі, сітка, м'які анімації.
    Шрифти: Unbounded (заголовки), Manrope (текст), JetBrains Mono (числа й мітки). */
 @import url('fonts.css');
 
@@ -211,3 +211,10 @@ footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); 
   .glass, .notice { background: none; border-color: #999; backdrop-filter: none; }
   .band { padding: 12px 0; }
 }
+
+/* плашка «не професійний тест» */
+.notpro { background: rgba(250, 204, 21, .08); border-bottom: 1px solid rgba(250, 204, 21, .25); color: var(--mut); font-size: 13.5px; }
+.notpro .wrap { padding: 8px max(5vw, 18px); }
+.notpro b { color: #facc15; }
+.notpro a { color: inherit; }
+@media print { .notpro { display: none; } }

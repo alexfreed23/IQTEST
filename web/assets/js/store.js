@@ -36,7 +36,7 @@
       root.localStorage.removeItem('iqlab-history');
     },
     exportJson() {
-      return JSON.stringify({ app: 'Лабораторія', version: 1, exported: new Date().toISOString(), results: read() }, null, 2);
+      return JSON.stringify({ app: 'Пізнай себе', version: 1, exported: new Date().toISOString(), results: read() }, null, 2);
     },
     /** повертає кількість доданих записів */
     importJson(text) {

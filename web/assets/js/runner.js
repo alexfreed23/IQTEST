@@ -9,7 +9,7 @@
     stage.innerHTML = '<h1>Тест не знайдено</h1><p><a href="index.html">До списку тестів</a></p>';
     return;
   }
-  document.title = ins.title + ' — Лабораторія';
+  document.title = ins.title + ' — Пізнай себе';
 
   let answers = [];
   let i = 0;

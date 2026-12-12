@@ -21,15 +21,19 @@
   const nav = document.createElement('nav');
   nav.className = 'top';
   nav.innerHTML =
-    `<div class="wrap"><a class="logo" href="index.html">${logo}Лабораторія</a>` +
+    `<div class="wrap"><a class="logo" href="index.html">${logo}Пізнай себе</a>` +
     links.map(([h, t]) => `<a class="l" href="${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`).join('') +
     '</div>';
+  const warn = document.createElement('div');
+  warn.className = 'notpro';
+  warn.innerHTML = '<div class="wrap"><b>Не професійний тест.</b> Тести для інтересу й самоперевірки, а не професійна психологічна чи медична діагностика. Результати орієнтовні: IQ-бал не нормований на вибірці людей, переклади опитувальників неофіційні. <a href="privacy.html">Докладніше</a></div>';
   document.body.prepend(nav);
+  nav.after(warn);
 
   const f = document.createElement('footer');
   f.className = 'band';
   f.innerHTML =
-    '<div class="wrap"><p>Лабораторія — освітній проєкт для самоперевірки. Результати не є діагнозом і не замінюють консультацію лікаря чи психолога. ' +
+    '<div class="wrap"><p>Пізнай себе — пізнавальний проєкт для самоперевірки, не професійний тест. Результати орієнтовні, не є діагнозом і не замінюють консультацію лікаря чи психолога. ' +
     'Відповіді нікуди не надсилаються; результати зберігаються лише на цьому пристрої. <a href="privacy.html">Конфіденційність і умови</a></p>' +
     '<p style="margin:0">Якщо вам загрожує небезпека або ви думаєте про те, щоб заподіяти собі шкоду, — телефонуйте <b>112</b> або <b>103</b>. <a href="help.html">Де ще шукати допомогу</a></p></div>';
   document.body.append(f);
