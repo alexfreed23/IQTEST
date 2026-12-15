@@ -25,6 +25,18 @@
 Відкрити `web/index.html` у браузері (працює й без сервера) або `py -m http.server 8080 -d web`
 і перейти на http://localhost:8080/.
 
+## Публікація (Cloudflare Pages)
+
+Адреса: https://piznai-sebe.pages.dev/ (окремий проєкт Cloudflare Pages `piznai-sebe`, не пов'язаний з pidruku.in.ua).
+
+```
+node tools/build_pages.mjs                     # web/ → dist-pages/ (без тестів і без OCI-R)
+npx wrangler pages deploy dist-pages --project-name piznai-sebe --branch main
+```
+
+OCI-R вилучається з публічної версії, доки немає письмового дозволу правовласника (ROADMAP, етап 0):
+`build_pages.mjs` прибирає його з `instruments.js` і перевіряє, що згадок не лишилось.
+
 ## Опитувальники
 
 | id | Назва | Джерело | Використання |
