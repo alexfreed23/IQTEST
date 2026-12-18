@@ -5,6 +5,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%271%27 y=%271%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3Crect x=%278%27 y=%278%27 width=%276%27 height=%276%27 fill=%27%23c1121f%27/%3E%3Crect x=%2715%27 y=%2715%27 width=%276%27 height=%276%27 fill=%27%230b4f8a%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тест на мислення (орієнтовний IQ) — Пізнай себе</title>
+<meta name="description" content="Безкоштовний тест IQ онлайн українською: матриці, числові ряди, слова, просторове мислення, пам’ять і швидкість. Завдання щоразу нові, складність підлаштовується під вас.">
+<link rel="canonical" href="https://piznai-sebe.pages.dev/iq">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Пізнай себе">
+<meta property="og:title" content="Тест IQ онлайн — перевірте мислення за 15 хвилин">
+<meta property="og:description" content="Матриці, ряди, слова, простір, пам’ять і швидкість. Безкоштовно, без реєстрації, складність підлаштовується під вас.">
+<meta property="og:url" content="https://piznai-sebe.pages.dev/iq">
+<meta property="og:image" content="https://piznai-sebe.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <style>
 /* VOICE everyday-learning: точний, спокійний, як науковий посібник із живим тестом
@@ -158,6 +168,7 @@ nav{background:rgba(7,9,18,.72)!important}
 <footer class="band"><div class="wrap"><p>Пізнай себе — пізнавальний проєкт, не професійний тест. Тест не нормований на репрезентативній вибірці і не є психологічною діагностикою; результат орієнтовний. Відповіді й історія спроб зберігаються лише у вашому браузері.</p></div></footer>
 
 <script src="assets/js/store.js"></script>
+<script src="assets/js/share.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -393,10 +404,11 @@ function finish(){
   <p>Це вище, ніж приблизно в <b>${p.toFixed(0)}%</b> людей, якби шкала була нормована. Тривалість: ${mins} хв.</p>
   <p>Найсильніша сторона — <b>${DOM[best].n.toLowerCase()}</b>; найбільший простір для розвитку — <b>${DOM[low].n.toLowerCase()}</b>.</p>
   <p class="note">Бал розраховано з рівня складності, якого ви досягли в кожній здібності. Він не нормований на вибірці людей і не є діагнозом.</p>
-  <div class="row2" style="justify-content:flex-start"><button class="btn pri" id="again">Пройти ще раз</button><button class="btn" id="copy">Копіювати результат</button></div><p class="note" id="cmsg"></p></div>
+  <div class="row2" style="justify-content:flex-start"><button class="btn pri" id="again">Пройти ще раз</button><button class="btn" id="share">Поділитися</button><button class="btn" id="copy">Копіювати результат</button></div><p class="note" id="cmsg"></p></div>
   <div><div class="fig" id="bell"><svg role="img" aria-label="Ваш бал на кривій нормального розподілу"></svg></div>
   <div class="bars" style="margin-top:14px">${keys.map(d=>`<div><span>${DOM[d].n}</span><s><b style="width:${(th[d]/6*100).toFixed(0)}%"></b></s><em>${th[d].toFixed(1)}</em></div>`).join('')}</div><p class="note">Шкала здібностей 0–6: досягнутий рівень складності з поправкою на точність.</p></div></div>`;
   $('#again').onclick=start;
+  $('#share').onclick=()=>LabShare.open({url:LabShare.SITE+'iq',text:`Мій орієнтовний IQ — ${iq} (${band(iq).toLowerCase()}). А скільки в тебе? Тест на «Пізнай себе»:`,card:{kicker:'Тест на мислення · орієнтовний IQ',big:String(iq),sub:`${band(iq)} рівень · найсильніше: ${DOM[best].n.toLowerCase()}`,lines:keys.map(d=>[DOM[d].n,+th[d].toFixed(1),0,6])}});
   $('#copy').onclick=()=>{navigator.clipboard.writeText(txt).then(()=>$('#cmsg').textContent='Скопійовано.',()=>$('#cmsg').textContent=txt)};
   drawBell($('#bell svg'),iq);S=null;
 }

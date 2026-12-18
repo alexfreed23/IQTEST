@@ -40,7 +40,7 @@
         .map((r) => {
           const d = new Date(r.date).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
           const v = r.value === null || r.value === undefined ? '—' : r.max ? `${r.value} з ${r.max}` : r.value;
-          return `<tr><td>${esc(d)}</td><td><a href="${r.test === 'iq' ? 'iq.html' : 'test.html?t=' + encodeURIComponent(r.test)}">${esc(title(r.test))}</a></td>
+          return `<tr><td>${esc(d)}</td><td><a href="${r.test === 'iq' ? 'iq.html' : LabInstruments.pageOf(r.test)}">${esc(title(r.test))}</a></td>
             <td>${esc(v)}</td><td class="lvl ${esc(r.level || '')}">${esc(r.label || '')}</td>
             <td class="no-print"><button class="btn sm" data-del="${esc(r.id)}" aria-label="Видалити запис">Видалити</button></td></tr>`;
         })

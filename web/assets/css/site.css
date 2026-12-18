@@ -218,3 +218,36 @@ footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); 
 .notpro b { color: #facc15; }
 .notpro a { color: inherit; }
 @media print { .notpro { display: none; } }
+
+/* вибір довжини тесту */
+.variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0 6px; }
+.variant { text-align: left; font: 600 15px var(--sans); padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); cursor: pointer; display: grid; gap: 4px; transition: border-color .2s, background .2s; }
+.variant span { color: var(--mut); font-size: 13.5px; font-weight: 500; }
+.variant:hover { border-color: rgba(34, 211, 238, .55); }
+.variant.on { border-color: var(--violet); background: rgba(139, 92, 246, .16); box-shadow: 0 0 0 1px rgba(139, 92, 246, .35); }
+.variant:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* аспекти IPIP-NEO-120 */
+.facets { padding: 4px 18px; margin: 10px 0; }
+.facets summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.facets .lines { margin: 6px 0 16px; gap: 12px; }
+
+/* коло темпераментів */
+.tcircle { margin: 22px 0; padding: 16px 18px; text-align: center; }
+.tcircle svg { width: 100%; max-width: 420px; height: auto; font-family: var(--sans); }
+
+/* поділитися */
+.share-dlg { max-width: min(620px, 94vw); padding: 22px; color: var(--ink); border: 1px solid var(--line); background: #0c1020; }
+.share-dlg::backdrop { background: rgba(4, 6, 14, .75); backdrop-filter: blur(4px); }
+.share-dlg h2 { margin: 0 0 14px; font-size: 22px; }
+.share-dlg img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.share-row { flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.share-x { position: absolute; right: 14px; top: 14px; margin: 0; }
+
+/* сторінка тесту: опис і запитання під тестом ховаються, поки людина відповідає */
+.about { padding-top: 0; }
+.about h2 { font-size: 22px; margin-top: 30px; }
+.about details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.about summary { cursor: pointer; font-weight: 700; }
+body.testing .about { display: none; }
+@media print { .about, .share-dlg { display: none; } }
