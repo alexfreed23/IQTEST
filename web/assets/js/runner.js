@@ -29,7 +29,12 @@
     <p><b>Якщо є безпосередня небезпека — телефонуйте 112 або 103.</b> Якщо такі думки повторюються — розкажіть близькій людині, якій довіряєте, і зверніться до сімейного лікаря, психіатра або психотерапевта найближчими днями.</p>
     <p style="margin:0"><a href="help.html">Де шукати допомогу</a></p></div>`;
 
+  const SUPPORT = `<div class="notice"><h3>Подбайте про себе</h3>
+    <p>Реакції на травматичні події — спогади, тривога, напруження, проблеми зі сном — це нормальна реакція психіки на ненормальні обставини. Вони добре піддаються лікуванню, і просити про допомогу — нормально.</p>
+    <p style="margin:0">Якщо зараз дуже важко — телефонуйте <b>112</b>. <a href="help.html">Де шукати допомогу</a></p></div>`;
+
   const setMode = (m) => document.body.classList.toggle('testing', m !== 'intro');
+  const optsOf = (it) => it.options || ins.options;
 
   function intro() {
     setMode('intro');
@@ -48,6 +53,7 @@
       <p class="lead">${esc(ins.short)}</p>
       ${chooser}
       <p>${ins.items.length} запитань, приблизно ${ins.minutes} хв.${ins.period ? ' Відповідайте про <b>' + esc(ins.period) + '</b>.' : ''}</p>
+      ${ins.intro ? `<div class="notice"><p style="margin:0">${esc(ins.intro)}</p></div>` : ''}
       ${ins.clinical ? `<div class="notice"><p>Це скринінговий опитувальник для дорослих (18+). Він показує, чи варто звернутися до фахівця, але <b>не ставить діагноз</b>.</p>
         <p style="margin:0">Відповідайте так, як є насправді, а не як «правильно». Відповіді нікуди не надсилаються.</p></div>` : ''}
       ${ins.license ? `<p class="note">${esc(ins.license)}</p>` : ''}
@@ -72,19 +78,21 @@
   function question() {
     setMode('q');
     const it = ins.items[i];
+    const opts = optsOf(it);
+    const part = it.part ? INSTRUMENTS[it.part] : null;
     const prev = stage.querySelector('.progress i');
     const from = prev ? prev.style.width : '0%';
-    stage.innerHTML = `<div class="qhead"><span>${esc(ins.title)}</span><span>${String(i + 1).padStart(2, '0')} / ${String(ins.items.length).padStart(2, '0')}</span></div>
+    stage.innerHTML = `<div class="qhead"><span>${esc(part ? ins.title.split(':')[0] + ' · ' + part.title : ins.title)}</span><span>${String(i + 1).padStart(2, '0')} / ${String(ins.items.length).padStart(2, '0')}</span></div>
       <div class="progress" aria-hidden="true"><i style="width:${from}"></i></div>
       <div class="glass qcard swap">
-        <p class="mut" style="margin:0;font-size:15px">${esc(ins.prompt)}${ins.period ? ` <span class="tag">${esc(ins.period)}</span>` : ''}</p>
+        <p class="mut" style="margin:0;font-size:15px">${esc(it.prompt || ins.prompt)}${ins.period ? ` <span class="tag">${esc(ins.period)}</span>` : ''}</p>
         <p class="q" id="qt">${esc(it.t)}</p>${it.hint ? `<p class="hint">${esc(it.hint)}</p>` : ''}
         <div class="opts" role="group" aria-labelledby="qt">
-          ${ins.options.map((o, k) => `<button class="opt" data-v="${o.v}" aria-pressed="${answers[i] === o.v}"><kbd>${k + 1}</kbd>${esc(o.t)}</button>`).join('')}
+          ${opts.map((o, k) => `<button class="opt" data-v="${o.v}" aria-pressed="${answers[i] === o.v}"><kbd>${k + 1}</kbd>${esc(o.t)}</button>`).join('')}
         </div>
       </div>
       <div class="row" style="margin-top:18px"><button class="btn sm" id="back" ${i === 0 ? 'disabled' : ''}>← Назад</button>
-        <span class="note">Клавіші 1–${ins.options.length} — відповідь, Backspace — назад</span></div>`;
+        <span class="note">Клавіші 1–${opts.length} — відповідь, Backspace — назад</span></div>`;
     const bar = stage.querySelector('.progress i');
     const w = (i / ins.items.length) * 100 + '%';
     requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = w)));
@@ -111,10 +119,11 @@
 
   document.addEventListener('keydown', (e) => {
     if (!stage.querySelector('.opt') || e.ctrlKey || e.altKey || e.metaKey) return;
+    const opts = optsOf(ins.items[i]);
     const n = Number(e.key);
-    if (n >= 1 && n <= ins.options.length) {
+    if (n >= 1 && n <= opts.length) {
       e.preventDefault();
-      pick(ins.options[n - 1].v);
+      pick(opts[n - 1].v);
     } else if (e.key === 'Backspace' && i > 0) {
       e.preventDefault();
       i--;
@@ -206,7 +215,7 @@
     const safety = r.flags.includes('safety');
     const next = (r.next || []).filter((x) => INSTRUMENTS[x]);
     const groups = (r.groups || []).map((g) => `<details class="facets glass"><summary>${esc(g.name)}</summary>${lineList(g.lines)}</details>`).join('');
-    stage.innerHTML = `${safety ? SAFETY : ''}
+    stage.innerHTML = `${safety ? SAFETY : r.flags.includes('support') ? SUPPORT : ''}
       <p class="mut"><a href="index.html">← Усі тести</a></p>
       <div class="glass result swap">
         ${gauge(r)}
@@ -218,6 +227,7 @@
         </div>
       </div>
       ${r.lines.length ? lineList(r.lines) : ''}
+      ${r.parts ? `<p class="note">Докладно про кожен результат: ${r.parts.map((x) => `<a href="${pageOf(x.test)}">${esc(INSTRUMENTS[x.test].title)}</a>`).join(', ')}. Під час збереження кожен із трьох результатів записується окремо — так у «Моїх результатах» видно, як змінюється кожен.</p>` : ''}
       ${groups ? `<h3>30 аспектів</h3><p class="note">Кожна риса складається з шести аспектів — розгорніть, щоб побачити подробиці.</p>${groups}` : ''}
       ${r.circle ? circle(r.circle) : ''}
       ${next.length ? `<p>Рекомендуємо також: ${next.map((x) => `<a href="${pageOf(x)}">${esc(INSTRUMENTS[x].title)}</a>`).join(', ')}.</p>` : ''}
@@ -264,14 +274,23 @@
   function save() {
     if (saved) return;
     try {
-      LabStore.add({
-        test: ins.id,
-        value: result.value,
-        max: result.max,
-        label: result.label,
-        level: result.level,
-        details: { answers, lines: result.lines.map((l) => ({ key: l.key, name: l.name, value: l.value, max: l.max })), flags: result.flags },
-      });
+      const rec = (test, r, ans) =>
+        LabStore.add({
+          test,
+          value: r.value,
+          max: r.max,
+          label: r.label,
+          level: r.level,
+          details: { answers: ans, lines: r.lines.map((l) => ({ key: l.key, name: l.name, value: l.value, max: l.max })), flags: r.flags },
+        });
+      if (result.parts) {
+        let k = 0;
+        for (const part of result.parts) {
+          const n = INSTRUMENTS[part.test].items.length;
+          rec(part.test, part, answers.slice(k, k + n));
+          k += n;
+        }
+      } else rec(ins.id, result, answers);
       saved = true;
       const b = document.getElementById('save');
       b.disabled = true;

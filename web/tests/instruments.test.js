@@ -207,3 +207,57 @@ test('кожен тест, крім версій, має окрему сторі
     assert.ok(SLUGS[ins.id], ins.id);
   }
 });
+
+test('Перевірка стану: WHO-5 + GAD-7 + PHQ-9 без змін, підрахунок кожного окремо', () => {
+  const ins = INSTRUMENTS.checkup;
+  assert.equal(ins.items.length, 21);
+  assert.deepEqual(ins.items.map((it) => it.part), [...Array(5).fill('who5'), ...Array(7).fill('gad7'), ...Array(9).fill('phq9')]);
+  const who = [5, 5, 5, 5, 5], gad = [3, 3, 3, 1, 0, 0, 0], phq = [0, 0, 0, 0, 0, 0, 0, 0, 1];
+  const r = scoreInstrument('checkup', who.concat(gad, phq));
+  assert.deepEqual(r.parts.map((p) => p.value), [100, scoreInstrument('gad7', gad).value, scoreInstrument('phq9', phq).value]);
+  assert.deepEqual(r.flags, ['safety']); // 9-й пункт PHQ-9 і тут вмикає блок безпеки
+  assert.equal(r.level, 'alert');
+  // варіанти WHO-5 (0–5) на пунктах GAD-7 недопустимі
+  assert.throws(() => scoreInstrument('checkup', who.concat([5, 0, 0, 0, 0, 0, 0], phq)));
+});
+
+test('PCL-5: 0–80, поріг 31–33, кластери B/C/D/E за DSM-5', () => {
+  const ins = INSTRUMENTS.pcl5;
+  assert.equal(ins.items.length, 20);
+  assert.equal(ins.items.map((it) => it.c).join(''), 'BBBBBCCDDDDDDDEEEEEE');
+  const at = (total) => {
+    const a = Array(20).fill(0);
+    for (let i = 0; total > 0; i++) { const x = Math.min(4, total); a[i] = x; total -= x; }
+    return scoreInstrument('pcl5', a);
+  };
+  assert.notEqual(at(30).level, 'warn');
+  assert.notEqual(at(30).level, 'alert');
+  assert.equal(at(31).level, 'warn');
+  assert.equal(at(33).level, 'alert');
+  assert.equal(scoreInstrument('pcl5', Array(20).fill(4)).value, 80);
+  assert.equal(scoreInstrument('pcl5', Array(20).fill(0)).level, 'ok');
+  assert.deepEqual(scoreInstrument('pcl5', Array(20).fill(0)).flags, []);
+  assert.deepEqual(scoreInstrument('pcl5', Array(20).fill(4)).lines.map((l) => l.max), [20, 8, 28, 24]);
+});
+
+test('PSS-10: зворотні пункти 4, 5, 7, 8; 0–40', () => {
+  const ins = INSTRUMENTS.pss;
+  assert.deepEqual(ins.items.map((it, i) => (it.sign < 0 ? i + 1 : 0)).filter(Boolean), [4, 5, 7, 8]);
+  assert.equal(scoreInstrument('pss', fill('pss', 2)).value, 20);
+  assert.equal(scoreInstrument('pss', ins.items.map((it) => (it.sign > 0 ? 4 : 0))).value, 40);
+  assert.equal(scoreInstrument('pss', ins.items.map((it) => (it.sign > 0 ? 0 : 4))).level, 'ok');
+});
+
+test('CBI: шкали 0–100, 13 і 19 пунктів, зворотний пункт про сили на родину', () => {
+  assert.equal(INSTRUMENTS.cbi.items.length, 13);
+  assert.equal(INSTRUMENTS.cbi19.items.length, 19);
+  const top = (id) => INSTRUMENTS[id].items.map((it) => (it.sign < 0 ? 0 : 100));
+  const r = scoreInstrument('cbi19', top('cbi19'));
+  assert.deepEqual(r.lines.map((l) => l.value), [100, 100, 100]);
+  assert.equal(r.level, 'warn');
+  const mid = scoreInstrument('cbi', fill('cbi', 50));
+  assert.ok(mid.lines.every((l) => l.value === 50));
+  assert.equal(mid.level, 'mild');
+  // пункти про ступінь мають свої варіанти відповідей
+  assert.equal(INSTRUMENTS.cbi.items[6].options[0].t, 'Дуже сильно');
+});

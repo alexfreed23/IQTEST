@@ -251,3 +251,16 @@ footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); 
 .about summary { cursor: pointer; font-weight: 700; }
 body.testing .about { display: none; }
 @media print { .about, .share-dlg { display: none; } }
+
+/* «Мої результати»: графіки й звіт */
+.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; margin: 14px 0 26px; }
+.hchart { margin: 0; padding: 14px 16px; }
+.hchart figcaption { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 6px; }
+.hchart svg { width: 100%; height: auto; font-family: var(--sans); }
+select.btn { appearance: auto; }
+.print-only { display: none; }
+@media print {
+  .print-only { display: block; }
+  .hchart { break-inside: avoid; border: 1px solid #999; }
+  .hchart svg text { fill: #333; }
+}

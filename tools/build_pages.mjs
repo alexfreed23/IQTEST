@@ -17,7 +17,7 @@ cpSync(src, out, { recursive: true, filter: (p) => !p.replace(src, '').startsWit
 const insPath = join(out, 'assets/js/instruments.js');
 let js = readFileSync(insPath, 'utf8');
 for (const id of HIDDEN) {
-  const re = new RegExp(`\\n    ${id}: \\{[\\s\\S]*?\\n    \\},\\n(?=  \\};|    [a-z0-9]+: \\{)`);
+  const re = new RegExp(`\\n    ${id}: \\{[\\s\\S]*?\\n    \\},\\n(?=\\n*(  \\};|    [a-z0-9]+: \\{|    //))`);
   if (!re.test(js)) throw new Error(`Не знайдено блок ${id} в instruments.js`);
   js = js.replace(re, '\n');
 }
