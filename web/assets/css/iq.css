@@ -1,0 +1,81 @@
+/* Сторінка тесту на мислення: лише те, чого немає в site.css. Віджети тесту — з префіксом iq-. */
+.iq-hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.iq-hero h1 { font-size: clamp(30px, 3.8vw, 48px); }
+.iq-hero .lead { margin-top: 16px; }
+.iq-plate { padding: clamp(14px, 2.4vw, 26px); box-shadow: 0 20px 60px -30px rgba(139, 92, 246, .6); }
+.iq-plate .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--mut); margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+
+/* матриця й варіанти */
+.iq-mx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 340px; margin: 0 auto; }
+.iq-mx > div, .iq-opt { aspect-ratio: 1; background: rgba(7, 9, 18, .55); border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; color: var(--ink); }
+.iq-mx svg, .iq-opt svg { width: 84%; height: 84%; }
+.iq-mx .iq-q { border: 2px dashed var(--pink); font: 600 40px var(--mono); color: var(--pink); }
+.iq-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px auto 0; max-width: 560px; }
+.iq-opts.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+.iq-opts.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 720px; }
+.iq-opt { cursor: pointer; position: relative; font: 700 20px var(--sans); padding: 4px; transition: border-color .2s, background .2s, transform .12s; }
+.iq-opt.txt { aspect-ratio: auto; min-height: 58px; font-size: 17px; padding: 10px; }
+.iq-opt:hover { border-color: rgba(34, 211, 238, .6); background: rgba(34, 211, 238, .07); }
+.iq-opt:focus-visible, .iq-cell:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.iq-opt.ok { border: 2px solid var(--cyan); background: rgba(34, 211, 238, .14); }
+.iq-opt.bad { border: 2px solid var(--pink); }
+.iq-opt i { position: absolute; top: 4px; left: 8px; font: 500 12px var(--mono); color: var(--mut); font-style: normal; }
+.iq-fb { min-height: 48px; margin-top: 12px; font-size: 15px; color: var(--mut); }
+
+/* хід тесту */
+.iq-test { max-width: 900px; margin: 0 auto; }
+.iq-test .qhead h2 { font-size: clamp(22px, 3vw, 30px); margin: 0; color: var(--ink); font-family: var(--display); }
+.iq-test .qhead { align-items: baseline; flex-wrap: wrap; }
+.iq-test .progress { margin: 12px 0 4px; }
+.iq-timer { height: 3px; margin-bottom: 18px; }
+.iq-timer b { display: block; height: 100%; background: var(--pink); box-shadow: 0 0 10px rgba(244, 114, 182, .7); }
+.iq-help { color: var(--mut); font-size: 15px; }
+.iq-stem { font: 600 clamp(24px, 3.4vw, 34px) var(--mono); margin: 18px 0 6px; font-variant-numeric: tabular-nums; text-align: center; }
+.iq-stem.words { font-family: var(--display); font-weight: 500; }
+.iq-grid { display: grid; gap: 8px; margin: 14px auto; max-width: 340px; }
+.iq-cell { aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: rgba(7, 9, 18, .55); cursor: pointer; transition: background .15s; }
+.iq-cell.on { background: var(--cyan); box-shadow: 0 0 16px rgba(34, 211, 238, .7); }
+.iq-cell.pick { background: var(--pink); }
+.iq-base { display: grid; grid-template-columns: minmax(0, 170px); justify-content: center; }
+.iq-base .iq-opt { cursor: default; border-color: var(--cyan); }
+.iq-sym { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: clamp(30px, 6vw, 44px); margin: 14px 0; }
+.iq-sym span { width: 1.5em; height: 1.5em; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 9, 18, .55); }
+.iq-sym.tg span { border-color: var(--cyan); color: var(--cyan); }
+.iq-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+
+/* результат */
+.iq-res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+.iq-big { font: 700 clamp(72px, 12vw, 120px)/1 var(--mono); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.iq-fig { position: relative; min-height: 220px; }
+.iq-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.iq-fig svg text, .iq-info svg text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; font: 13px var(--sans); fill: var(--mut); }
+.iq-bars div { display: grid; grid-template-columns: 11em minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.iq-bars s { display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .08); text-decoration: none; }
+.iq-bars s b { display: block; height: 100%; border-radius: 5px; background: var(--grad); box-shadow: 0 0 12px rgba(34, 211, 238, .5); }
+.iq-bars em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* пояснювальні розділи під тестом */
+.iq-toc { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 14.5px; }
+.iq-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.iq-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.iq-myth { border-top: 2px solid var(--violet); padding-top: 12px; }
+.iq-myth b { display: block; font: 600 17px var(--display); margin-bottom: 6px; }
+.iq-myth small { display: inline-block; font: 600 12.5px var(--mono); color: var(--pink); margin-bottom: 4px; }
+.iq-alt { background: rgba(18, 58, 82, .35); border-block: 1px solid var(--line); }
+.iq-info table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.iq-info th, .iq-info td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+.iq-info td.n, .iq-info th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.iq-info ol.src { padding-left: 1.3em; font-size: 15px; }
+.iq-info ol.src li { margin-bottom: 6px; }
+
+@media (max-width: 1000px) { .iq-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .iq-hero, .iq-res, .iq-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .iq-opts, .iq-opts.c6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .iq-opts.c4w { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iq-opts.c5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .iq-cols { grid-template-columns: minmax(0, 1fr); }
+  .iq-bars div { grid-template-columns: 8.5em minmax(0, 1fr) 3em; }
+}
+body.testing .iq-info { display: none; }
+@media print { .iq-info, .iq-plate { display: none; } }
