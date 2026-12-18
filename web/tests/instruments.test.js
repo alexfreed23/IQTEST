@@ -261,3 +261,26 @@ test('CBI: шкали 0–100, 13 і 19 пунктів, зворотний пу�
   // пункти про ступінь мають свої варіанти відповідей
   assert.equal(INSTRUMENTS.cbi.items[6].options[0].t, 'Дуже сильно');
 });
+
+test('AQ-10: ключ оригіналу (згода — пункти 1, 7, 8, 10), поріг 6', () => {
+  const ins = INSTRUMENTS.aq10;
+  assert.deepEqual(ins.items.map((it, i) => (it.key === 'A' ? i + 1 : 0)).filter(Boolean), [1, 7, 8, 10]);
+  const all = (agree) => ins.items.map((it) => ((it.key === 'A') === agree ? 0 : 3));
+  assert.equal(scoreInstrument('aq10', all(true)).value, 10);
+  assert.equal(scoreInstrument('aq10', all(false)).value, 0);
+  // «скоріше» рахується так само, як «цілком»
+  assert.equal(scoreInstrument('aq10', ins.items.map((it) => (it.key === 'A' ? 1 : 2))).value, 10);
+  const six = ins.items.map((it, i) => (i < 6 ? (it.key === 'A' ? 1 : 2) : it.key === 'A' ? 3 : 0));
+  assert.equal(scoreInstrument('aq10', six).value, 6);
+  assert.equal(scoreInstrument('aq10', six).level, 'warn');
+});
+
+test('пояснення простою мовою є для кожного клінічного тесту', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../assets/js/explain.js'), 'utf8');
+  const LAB_EXPLAIN = new Function(src + '; return LAB_EXPLAIN;')();
+  for (const ins of Object.values(INSTRUMENTS)) {
+    if (!ins.clinical || ins.id === 'ocir') continue;
+    const ex = LAB_EXPLAIN[ins.id] || LAB_EXPLAIN[ins.family];
+    assert.ok(ex && ex.what && ex.ok.length && ex.help.length, ins.id);
+  }
+});

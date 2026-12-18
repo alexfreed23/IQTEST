@@ -264,3 +264,12 @@ select.btn { appearance: auto; }
   .hchart { break-inside: avoid; border: 1px solid #999; }
   .hchart svg text { fill: #333; }
 }
+
+/* «Простою мовою» під результатом */
+.explain { margin: 22px 0; padding: 18px 22px; }
+.explain h3 { margin-top: 0; }
+.explain h4 { margin: 18px 0 6px; font-size: 16px; }
+.explain ul { margin: 0; padding-left: 20px; }
+.explain li { margin: 6px 0; }
+.explain .myth s { color: var(--mut); }
+@media print { .explain { break-inside: avoid; } }

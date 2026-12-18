@@ -207,6 +207,16 @@
     } Що ближче точка до центру, то менше виражений тип.</figcaption></figure>`;
   }
 
+  /** «Простою мовою»: що означає результат, що робити, міфи й факти (assets/js/explain.js). */
+  function explain(r) {
+    const ex = typeof LAB_EXPLAIN !== 'undefined' && (LAB_EXPLAIN[ins.id] || LAB_EXPLAIN[ins.family]);
+    if (!ex) return '';
+    const steps = r.level === 'ok' ? ex.ok : ex.help;
+    return `<section class="glass explain reveal"><h3>Простою мовою</h3><p>${esc(ex.what)}</p>
+      <h4>${r.level === 'ok' ? 'Що варто знати' : 'Що можна зробити'}</h4><ul>${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${ex.myths && ex.myths.length ? `<h4>Міфи й факти</h4>${ex.myths.map(([m, f]) => `<p class="myth"><s>${esc(m)}</s><br>${esc(f)}</p>`).join('')}` : ''}</section>`;
+  }
+
   function finish() {
     setMode('result');
     result = scoreInstrument(ins.id, answers);
@@ -230,6 +240,7 @@
       ${r.parts ? `<p class="note">Докладно про кожен результат: ${r.parts.map((x) => `<a href="${pageOf(x.test)}">${esc(INSTRUMENTS[x.test].title)}</a>`).join(', ')}. Під час збереження кожен із трьох результатів записується окремо — так у «Моїх результатах» видно, як змінюється кожен.</p>` : ''}
       ${groups ? `<h3>30 аспектів</h3><p class="note">Кожна риса складається з шести аспектів — розгорніть, щоб побачити подробиці.</p>${groups}` : ''}
       ${r.circle ? circle(r.circle) : ''}
+      ${explain(r)}
       ${next.length ? `<p>Рекомендуємо також: ${next.map((x) => `<a href="${pageOf(x)}">${esc(INSTRUMENTS[x].title)}</a>`).join(', ')}.</p>` : ''}
       ${ins.clinical ? '<p class="note">Скринінг не ставить діагноз. Обговоріть результат із сімейним лікарем, психологом або психіатром — і покажіть йому цю сторінку (кнопка «Друк» нижче).</p>' : ''}
       <div class="row no-print" style="margin-top:18px">

@@ -13,6 +13,7 @@ const LAB_UI = {
   gad7: { c: '#fbbf24', i: '<path d="M2 12h3l2.5-6 4 13 3-9 2 4H22"/>' },
   phq9: { c: '#f472b6', i: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 22l1-2M12 22l1-2M16 22l1-2"/>' },
   asrs: { c: '#fb923c', i: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M22 2 13.5 10.5"/>' },
+  aq10: { c: '#c084fc', i: '<path d="M9 3h6v4a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z"/><path d="M4 13a3 3 0 0 1 3-3h3v4a3 3 0 0 1-6 0ZM20 13a3 3 0 0 0-3-3h-3v4a3 3 0 0 0 6 0Z"/><path d="M12 17v4"/>' },
   ocir: { c: '#60a5fa', i: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v4l3 2"/>' },
 };
 function labIcon(id) {
