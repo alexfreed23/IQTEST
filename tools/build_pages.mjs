@@ -2,6 +2,7 @@
 // OCI-R вилучено з публічної версії до отримання письмового дозволу правовласника (ROADMAP, етап 0).
 // Запуск: node tools/build_pages.mjs
 import { cpSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { generate, loadInstruments } from './test_pages.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,6 +46,18 @@ for (const f of readdirSync(out).filter((f) => f.endsWith('.html'))) {
 const icons = join(out, 'assets/js/icons.js');
 if (existsSync(icons)) writeFileSync(icons, readFileSync(icons, 'utf8').replace(/^\s*ocir:.*\n/m, ''));
 
+// кількість тестів на головній — і без JS, і до завантаження скриптів (картки сімей рахуються один раз, + тест IQ)
+const nTests = Object.values(api.INSTRUMENTS).filter((x) => !x.family || x.family === x.id).length + 1;
+writeFileSync(idx, readFileSync(idx, 'utf8').replace(/id="ntests">\d+</, `id="ntests">${nTests}<`));
+
+// мітка версії до посилань на JS/CSS: assets кешуються на 7 днів, а нова версія має підхоплюватись одразу
+const ver = {};
+const stamp = (rel) => (ver[rel] ??= createHash('sha1').update(readFileSync(join(out, rel))).digest('hex').slice(0, 8));
+for (const f of readdirSync(out).filter((f) => f.endsWith('.html'))) {
+  const p = join(out, f);
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/((?:src|href)=")(\/?)(assets\/[^"?#]+\.(?:js|css))"/g, (m, a, slash, rel) => `${a}${slash}${rel}?v=${stamp(rel)}"`));
+}
+
 writeFileSync(join(out, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -53,5 +66,6 @@ writeFileSync(join(out, '_headers'), `/*
 /assets/*
   Cache-Control: public, max-age=604800
 `);
+console.log('тестів на головній:', nTests, '· версії файлів:', Object.keys(ver).length);
 console.log('dist-pages готово; тести:', Object.keys(api.INSTRUMENTS).join(', '));
 console.log('сторінки:', pages.join(', '));
