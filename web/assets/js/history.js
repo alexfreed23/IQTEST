@@ -57,9 +57,17 @@
           const v = r.value === null || r.value === undefined ? '—' : r.max ? U.of(r.value, r.max) : r.value;
           return `<tr><td>${esc(d)}</td><td><a href="${r.test === 'iq' ? 'iq.html' : LabInstruments.pageOf(r.test)}">${esc(title(r.test))}</a></td>
             <td>${esc(v)}</td><td class="lvl ${esc(r.level || '')}">${esc(labelOf(r) || '')}</td>
-            <td class="no-print"><button class="btn sm" data-del="${esc(r.id)}" aria-label="${TXT.deleteLabel}">${TXT.delete}</button></td></tr>`;
+            <td class="no-print acts"><button class="btn sm" data-pdf="${esc(r.id)}" aria-label="${TXT.pdfLabel}">${TXT.pdf}</button> <button class="btn sm" data-del="${esc(r.id)}" aria-label="${TXT.deleteLabel}">${TXT.delete}</button></td></tr>`;
         })
         .join('')}</tbody></table>`;
+    list.querySelectorAll('[data-pdf]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const r = rows.find((x) => String(x.id) === b.dataset.pdf);
+          msg(U.report.hint);
+          LabReport.print(r, { answers: document.getElementById('pdfAns').checked });
+        })
+    );
     list.querySelectorAll('[data-del]').forEach(
       (b) =>
         (b.onclick = () => {

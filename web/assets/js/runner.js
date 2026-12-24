@@ -251,6 +251,7 @@
         <button class="btn" id="again">${U.common.again}</button>
         <button class="btn" id="print">${TXT.print}</button>
       </div>
+      <label class="note no-print pdf-opt"><input type="checkbox" id="pdfAns"> ${U.report.withAnswers}</label>
       <p class="note no-print" id="smsg">${TXT.savedHint}</p>
       <p class="note" style="margin-top:18px">${TXT.stamp(new Date().toLocaleString(U.locale, { dateStyle: 'long', timeStyle: 'short' }), esc(ins.source))}</p>`;
     requestAnimationFrame(() =>
@@ -265,7 +266,11 @@
     );
     document.getElementById('save').onclick = save;
     document.getElementById('again').onclick = intro;
-    document.getElementById('print').onclick = () => print();
+    const date = new Date().toISOString();
+    document.getElementById('print').onclick = () => {
+      document.getElementById('smsg').textContent = U.report.hint;
+      LabReport.print(Object.assign({ date, lang: U.lang }, record(ins.id, r, answers)), { answers: document.getElementById('pdfAns').checked });
+    };
     const sh = document.getElementById('share');
     if (sh) sh.onclick = share;
     window.scrollTo(0, 0);
@@ -284,18 +289,19 @@
     });
   }
 
+  const record = (test, r, ans) => ({
+    test,
+    value: r.value,
+    max: r.max,
+    label: r.label,
+    level: r.level,
+    details: { answers: ans, lines: r.lines.map((l) => ({ key: l.key, name: l.name, value: l.value, max: l.max })), flags: r.flags },
+  });
+
   function save() {
     if (saved) return;
     try {
-      const rec = (test, r, ans) =>
-        LabStore.add({
-          test,
-          value: r.value,
-          max: r.max,
-          label: r.label,
-          level: r.level,
-          details: { answers: ans, lines: r.lines.map((l) => ({ key: l.key, name: l.name, value: l.value, max: l.max })), flags: r.flags },
-        });
+      const rec = (test, r, ans) => LabStore.add(record(test, r, ans));
       if (result.parts) {
         let k = 0;
         for (const part of result.parts) {

@@ -206,6 +206,7 @@ footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); 
   .reveal { opacity: 1; transform: none; }
 }
 @media print {
+  :root { color-scheme: light; --ink: #000; --mut: #444; --dim: #555; --line: #bbb; --cyan: #0b5f73; --ok: #0a6b45; --mild: #7a5a00; --warn: #a04300; --alert: #b0122f; --info: #0b5f73; }
   body { background: #fff; color: #000; }
   body::before, .orbs, nav.top, .no-print, footer { display: none !important; }
   .glass, .notice { background: none; border-color: #999; backdrop-filter: none; }
@@ -253,7 +254,7 @@ body.testing .about { display: none; }
 @media print { .about, .share-dlg { display: none; } }
 
 /* «Мої результати»: графіки й звіт */
-.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; margin: 14px 0 26px; }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; margin: 14px 0 26px; }
 .hchart { margin: 0; padding: 14px 16px; }
 .hchart figcaption { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 6px; }
 .hchart svg { width: 100%; height: auto; font-family: var(--sans); }
@@ -273,3 +274,46 @@ select.btn { appearance: auto; }
 .explain li { margin: 6px 0; }
 .explain .myth s { color: var(--mut); }
 @media print { .explain { break-inside: avoid; } }
+
+/* результат у PDF (report.js): на екрані схований, під час друку — єдине, що видно */
+.pdf-opt { display: flex; gap: 8px; align-items: center; margin: 12px 0 0; cursor: pointer; }
+.acts { white-space: nowrap; }
+@media screen and (max-width: 640px) {
+  table.hist, table.hist tbody { display: block; }
+  table.hist thead { display: none; }
+  table.hist tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.hist td { display: block; border: 0; padding: 0; }
+  table.hist td:nth-child(-n+2) { flex: 1 0 100%; }
+  table.hist td.acts { margin-left: auto; }
+}
+#print-doc { display: none; }
+@media print {
+  body.doc-print > * { display: none !important; }
+  body.doc-print > #print-doc { display: block !important; }
+  @page { margin: 16mm 15mm; }
+  #print-doc { font: 10.5pt/1.5 var(--sans); color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #print-doc p { max-width: none; margin: 0 0 7pt; }
+  #print-doc header { display: flex; justify-content: space-between; gap: 12pt; font-size: 9pt; color: #444; border-bottom: 1px solid #999; padding-bottom: 5pt; margin-bottom: 14pt; }
+  #print-doc h1 { font-size: 18pt; margin-bottom: 4pt; }
+  #print-doc h2 { font-size: 12.5pt; margin: 14pt 0 5pt; break-after: avoid; }
+  #print-doc h3 { font-size: 10.5pt; margin: 8pt 0 4pt; break-after: avoid; }
+  #print-doc .d-sub, #print-doc small { color: #444; font-size: 9pt; }
+  #print-doc small { display: block; }
+  #print-doc .d-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4pt 12pt; margin: 10pt 0; padding: 9pt 12pt; border: 1.5px solid #333; border-radius: 6pt; break-inside: avoid; }
+  #print-doc .d-score b { font: 700 19pt var(--display); }
+  #print-doc .d-score span { font-size: 13pt; font-weight: 700; }
+  #print-doc .d-care { border-left: 3pt solid #b0122f; padding: 2pt 0 2pt 10pt; margin: 10pt 0; break-inside: avoid; }
+  #print-doc table { width: 100%; border-collapse: collapse; }
+  #print-doc td, #print-doc th { text-align: left; vertical-align: top; padding: 4pt 8pt 4pt 0; border-bottom: 1px solid #ddd; }
+  #print-doc tr, #print-doc li { break-inside: avoid; }
+  #print-doc th { padding-top: 9pt; break-after: avoid; }
+  #print-doc .d-lines { table-layout: fixed; }
+  #print-doc .d-bar { width: 32%; vertical-align: middle; }
+  #print-doc .d-lines .d-n { width: 14%; text-align: right; padding-right: 0; }
+  #print-doc .d-bar i { display: block; height: 6pt; border-radius: 3pt; background: #ddd; overflow: hidden; }
+  #print-doc .d-bar b { display: block; height: 100%; background: #333; }
+  #print-doc .d-n { white-space: nowrap; }
+  #print-doc .d-a { width: 32%; font-weight: 700; }
+  #print-doc ul { margin: 0; padding-left: 16pt; }
+  #print-doc .d-foot { margin-top: 16pt; padding-top: 7pt; border-top: 1px solid #999; font-size: 8.5pt; color: #444; break-inside: avoid; }
+}

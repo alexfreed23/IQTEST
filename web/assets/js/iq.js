@@ -295,14 +295,20 @@
       <p>${Q.result.percentile(p.toFixed(0), mins)}</p>
       <p>${Q.result.sides(DOM[best].n, DOM[low].n)}</p>
       <p class="note">${Q.result.note}${S.mode !== 'full' ? Q.result.fuller : ''}</p>
-      <div class="row"><button class="btn pri" id="save">${U.common.save}</button><button class="btn" id="share">${U.common.share}</button><button class="btn" id="again">${U.common.again}</button><button class="btn" id="copy">${Q.result.copyBtn}</button></div><p class="note" id="cmsg"></p></div>
+      <div class="row"><button class="btn pri" id="save">${U.common.save}</button><button class="btn" id="share">${U.common.share}</button><button class="btn" id="again">${U.common.again}</button><button class="btn" id="copy">${Q.result.copyBtn}</button><button class="btn" id="print">${U.run.print}</button></div><p class="note" id="cmsg"></p></div>
       <div><div class="iq-fig" id="bell"><svg role="img" aria-label="${Q.result.bell}"></svg></div>
       <div class="iq-bars" style="margin-top:14px">${keys.map((d) => `<div><span>${DOM[d].n}</span><s><b style="width:${((th[d] / 6) * 100).toFixed(0)}%"></b></s><em>${th[d].toFixed(1)}</em></div>`).join('')}</div>
       <p class="note">${Q.result.scaleNote}</p></div></div>`;
+    const rec = { test: 'iq', value: iq, label: band, level: 'info', details: { th, mode: S0.mode, lines: keys.map((d) => ({ key: d, name: DOM[d].n, value: +th[d].toFixed(1), max: 6 })) } };
+    const date = new Date().toISOString();
+    $('#print').onclick = () => {
+      $('#cmsg').textContent = U.report.hint;
+      LabReport.print(Object.assign({ date, lang: U.lang }, rec));
+    };
     $('#save').onclick = () => {
       if (saved) return;
       try {
-        LabStore.add({ test: 'iq', value: iq, label: band, level: 'info', details: { th, mode: S0.mode, lines: keys.map((d) => ({ key: d, name: DOM[d].n, value: +th[d].toFixed(1), max: 6 })) } });
+        LabStore.add(rec);
         saved = true;
         $('#save').disabled = true;
         $('#save').textContent = U.common.saved;
