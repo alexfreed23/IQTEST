@@ -4,7 +4,8 @@
  * Лише для неклінічних тестів (IQ, особистість, темперамент).
  */
 (function () {
-  const SITE = 'https://piznai-sebe.pages.dev/';
+  const S = LAB_LANG.ui.share;
+  const SITE = 'https://piznai-sebe.pages.dev/' + LAB_LANG.ui.path;
 
   /** card: { kicker, big, sub, lines: [[name, value, min, max]], color } → Promise<Blob> */
   function drawCard(card) {
@@ -37,7 +38,7 @@
     // заголовок
     g.fillStyle = '#97a0c3';
     g.font = font(700, 34);
-    g.fillText('ПІЗНАЙ СЕБЕ', 80, 120);
+    g.fillText(S.cardBrand, 80, 120);
     g.fillStyle = '#eef1ff';
     g.font = font(600, 40);
     g.fillText(card.kicker, 80, 200);
@@ -79,7 +80,7 @@
     // підвал
     g.fillStyle = '#eef1ff';
     g.font = font(700, 36);
-    g.fillText('А який результат у тебе?', 80, 990);
+    g.fillText(S.cardAsk, 80, 990);
     g.fillStyle = '#22d3ee';
     g.font = font(600, 32);
     g.fillText(SITE.replace(/^https:\/\/|\/$/g, ''), 80, 1036);
@@ -121,25 +122,25 @@
     const dlg = document.createElement('dialog');
     dlg.className = 'share-dlg glass';
     const canFiles = navigator.canShare && navigator.canShare({ files: [file] });
-    dlg.innerHTML = `<form method="dialog" class="share-x"><button class="btn sm" aria-label="Закрити">✕</button></form>
-      <h2>Поділитися результатом</h2>
-      <img src="${img}" alt="Картка з результатом" width="540" height="540">
+    dlg.innerHTML = `<form method="dialog" class="share-x"><button class="btn sm" aria-label="${S.close}">✕</button></form>
+      <h2>${S.title}</h2>
+      <img src="${img}" alt="${S.alt}" width="540" height="540">
       <div class="row share-row">
-        ${canFiles ? '<button class="btn pri" data-a="native">Поділитися картинкою</button>' : ''}
+        ${canFiles ? `<button class="btn pri" data-a="native">${S.native}</button>` : ''}
         <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(url)}&text=${enc(text)}">Telegram</a>
         <a class="btn" href="viber://forward?text=${enc(text + ' ' + url)}">Viber</a>
         <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}">Facebook</a>
-        <button class="btn" data-a="copy">Копіювати текст</button>
-        <a class="btn" download="piznai-sebe.png" href="${img}">Завантажити картинку</a>
+        <button class="btn" data-a="copy">${S.copy}</button>
+        <a class="btn" download="piznai-sebe.png" href="${img}">${S.download}</a>
       </div>
-      <p class="note" data-msg>Діліться лише тим, чим хочете: ваші відповіді не потрапляють ні в картинку, ні в посилання.</p>`;
+      <p class="note" data-msg>${S.note}</p>`;
     document.body.append(dlg);
     const msg = (t) => (dlg.querySelector('[data-msg]').textContent = t);
     dlg.addEventListener('click', async (e) => {
       const a = e.target.dataset && e.target.dataset.a;
       if (e.target === dlg) dlg.close();
       if (a === 'copy') {
-        navigator.clipboard.writeText(text + ' ' + url).then(() => msg('Скопійовано — вставте в чат чи допис.'), () => msg(text + ' ' + url));
+        navigator.clipboard.writeText(text + ' ' + url).then(() => msg(S.copied), () => msg(text + ' ' + url));
       } else if (a === 'native') {
         try {
           await navigator.share({ files: [file], text: text + ' ' + url });

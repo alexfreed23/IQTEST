@@ -1,5 +1,6 @@
 /* Збереження результатів лише на цьому пристрої (localStorage). Нічого не надсилається в інтернет. */
 (function (root) {
+  const U = root.LAB_LANG.ui;
   const KEY = 'lab-results-v1';
 
   function read() {
@@ -20,10 +21,10 @@
     all() {
       return read().sort((a, b) => (a.date < b.date ? 1 : -1));
     },
-    /** rec: {test, value, label, level, details} */
+    /** rec: {test, value, label, level, details}; lang — мова підпису (label), щоб показати його іншою мовою */
     add(rec) {
       const list = read();
-      const item = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: new Date().toISOString() }, rec);
+      const item = Object.assign({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: new Date().toISOString(), lang: U.lang }, rec);
       list.push(item);
       write(list.slice(-500));
       return item;
@@ -36,13 +37,13 @@
       root.localStorage.removeItem('iqlab-history');
     },
     exportJson() {
-      return JSON.stringify({ app: 'Пізнай себе', version: 1, exported: new Date().toISOString(), results: read() }, null, 2);
+      return JSON.stringify({ app: U.store.app, version: 1, exported: new Date().toISOString(), results: read() }, null, 2);
     },
     /** повертає кількість доданих записів */
     importJson(text) {
       const data = JSON.parse(text);
       const incoming = Array.isArray(data) ? data : data.results;
-      if (!Array.isArray(incoming)) throw new Error('У файлі немає результатів');
+      if (!Array.isArray(incoming)) throw new Error(U.store.empty);
       const list = read();
       const ids = new Set(list.map((r) => r.id));
       let n = 0;

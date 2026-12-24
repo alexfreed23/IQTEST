@@ -1,11 +1,13 @@
 /* Спільні шапка, фон, підвал і анімації сторінок. */
 (function () {
+  const U = LAB_LANG.ui;
+  const L = U.layout;
   const here = location.pathname.split('/').pop() || 'index.html';
   const links = [
-    ['index.html', 'Тести'],
-    ['istoriia.html', 'Історія й норма'],
-    ['history.html', 'Мої результати'],
-    ['help.html', 'Допомога'],
+    ['index.html', L.menu.tests],
+    ['istoriia.html', L.menu.norm],
+    ['history.html', L.menu.results],
+    ['help.html', L.menu.help],
   ];
   const logo = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
     <circle cx="13" cy="13" r="11.5" fill="none" stroke="url(#lg)" stroke-width="1.6"/><circle cx="13" cy="13" r="3.2" fill="url(#lg)"/>
@@ -21,21 +23,19 @@
   const nav = document.createElement('nav');
   nav.className = 'top';
   nav.innerHTML =
-    `<div class="wrap"><a class="logo" href="index.html">${logo}Пізнай себе</a>` +
+    `<div class="wrap"><a class="logo" href="index.html">${logo}${L.brand}</a>` +
     links.map(([h, t]) => `<a class="l" href="${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`).join('') +
     '</div>';
   const warn = document.createElement('div');
   warn.className = 'notpro';
-  warn.innerHTML = '<div class="wrap"><b>Не професійний тест.</b> Тести для інтересу й самоперевірки, а не професійна психологічна чи медична діагностика. Результати орієнтовні: IQ-бал не нормований на вибірці людей, переклади опитувальників неофіційні. <a href="privacy.html">Докладніше</a></div>';
+  warn.innerHTML = L.notPro;
   document.body.prepend(nav);
   nav.after(warn);
 
   const f = document.createElement('footer');
   f.className = 'band';
   f.innerHTML =
-    '<div class="wrap"><p>Пізнай себе — пізнавальний проєкт для самоперевірки, не професійний тест. Результати орієнтовні, не є діагнозом і не замінюють консультацію лікаря чи психолога. ' +
-    'Відповіді нікуди не надсилаються; результати зберігаються лише на цьому пристрої. <a href="privacy.html">Конфіденційність і умови</a></p>' +
-    '<p style="margin:0">Якщо вам загрожує небезпека або ви думаєте про те, щоб заподіяти собі шкоду, — телефонуйте <b>112</b> або <b>103</b>. <a href="help.html">Де ще шукати допомогу</a></p></div>';
+    L.footer.join('');
   document.body.append(f);
 
   // поява блоків під час прокручування

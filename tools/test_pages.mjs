@@ -151,10 +151,16 @@ const PAGES = {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function loadInstruments(jsPath) {
-  const mod = { exports: {} };
-  new Function('module', 'globalThis', readFileSync(jsPath, 'utf8'))(mod, {});
-  return mod.exports;
+/** Опитувальники з текстами вказаної мови; js — тека assets/js. */
+export function loadInstruments(js, lang = 'uk') {
+  const root = {};
+  const run = (file) => {
+    const mod = { exports: {} };
+    new Function('module', 'globalThis', 'window', readFileSync(join(js, file), 'utf8'))(mod, root, undefined);
+    return mod.exports;
+  };
+  run(`lang/${lang}/tests.js`);
+  return run('instruments.js');
 }
 
 function page(ins, slug, p, extraTests) {
@@ -193,11 +199,13 @@ function page(ins, slug, p, extraTests) {
     <p>Інші тести: ${more}</p>
 </div></section>
 </main>
+<script src="assets/js/lang/uk/ui.js"></script>
+<script src="assets/js/lang/uk/tests.js"></script>
+<script src="assets/js/lang/uk/explain.js"></script>
 <script src="assets/js/layout.js"></script>
 <script src="assets/js/icons.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/instruments.js"></script>
-<script src="assets/js/explain.js"></script>
 <script src="assets/js/share.js"></script>
 <script src="assets/js/runner.js"></script>
 </body>
@@ -207,7 +215,7 @@ function page(ins, slug, p, extraTests) {
 
 /** Пише сторінки тестів (лише ті, що є в instruments.js цієї теки); повертає список файлів. */
 export function generate(dir, { sitemap = false } = {}) {
-  const { INSTRUMENTS, SLUGS } = loadInstruments(join(dir, 'assets/js/instruments.js'));
+  const { INSTRUMENTS, SLUGS } = loadInstruments(join(dir, 'assets/js'));
   const ids = Object.keys(SLUGS).filter((id) => INSTRUMENTS[id]);
   const files = [];
   for (const id of ids) {

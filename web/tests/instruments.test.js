@@ -276,8 +276,7 @@ test('AQ-10: ключ оригіналу (згода — пункти 1, 7, 8, 1
 });
 
 test('пояснення простою мовою є для кожного клінічного тесту', () => {
-  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../assets/js/explain.js'), 'utf8');
-  const LAB_EXPLAIN = new Function(src + '; return LAB_EXPLAIN;')();
+  const LAB_EXPLAIN = require('../assets/js/lang/uk/explain.js');
   for (const ins of Object.values(INSTRUMENTS)) {
     if (!ins.clinical || ins.id === 'ocir') continue;
     const ex = LAB_EXPLAIN[ins.id] || LAB_EXPLAIN[ins.family];

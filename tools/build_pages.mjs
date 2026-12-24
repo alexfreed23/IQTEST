@@ -1,7 +1,7 @@
 // Збирає web/ у dist-pages/ для Cloudflare Pages.
 // OCI-R вилучено з публічної версії до отримання письмового дозволу правовласника (ROADMAP, етап 0).
 // Запуск: node tools/build_pages.mjs
-import { cpSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { cpSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { generate, loadInstruments } from './test_pages.mjs';
 import { join, dirname } from 'node:path';
@@ -15,26 +15,27 @@ const HIDDEN = ['ocir'];
 rmSync(out, { recursive: true, force: true });
 cpSync(src, out, { recursive: true, filter: (p) => !p.replace(src, '').startsWith('\\tests') && !p.replace(src, '').startsWith('/tests') });
 
-const insPath = join(out, 'assets/js/instruments.js');
-let js = readFileSync(insPath, 'utf8');
+// у файлах сценаріїв прихований тест обгорнуто мітками /*<id>*/ … /*</id>*/ — однаково для всіх мов
+const jsDir = join(out, 'assets/js');
+const jsFiles = readdirSync(jsDir, { recursive: true }).map(String).filter((f) => f.endsWith('.js'));
+const langs = readdirSync(join(jsDir, 'lang'));
 for (const id of HIDDEN) {
-  const re = new RegExp(`\\n    ${id}: \\{[\\s\\S]*?\\n    \\},\\n(?=\\n*(  \\};|    [a-z0-9]+: \\{|    //))`);
-  if (!re.test(js)) throw new Error(`Не знайдено блок ${id} в instruments.js`);
-  js = js.replace(re, '\n');
+  const re = new RegExp(`[ \\t]*/\\*<${id}>\\*/[\\s\\S]*?/\\*</${id}>\\*/\\n?`, 'g');
+  for (const f of ['instruments.js', 'icons.js', ...langs.map((l) => `lang/${l}/tests.js`)]) {
+    const p = join(jsDir, f);
+    const js = readFileSync(p, 'utf8');
+    if (js.search(re) < 0) throw new Error(`Немає міток <${id}> у ${f}`);
+    writeFileSync(p, js.replace(re, ''));
+  }
 }
-for (const id of HIDDEN) js = js.replace(new RegExp(`\\n    ${id}: '[a-z0-9-]+',`), '');
-js = js.replace("text: 'Скринінги РДУГ, аутистичних рис і обсесивно-компульсивних симптомів.'", "text: 'Скринінги РДУГ і аутистичних рис.'");
-writeFileSync(insPath, js);
 
-// перевірка: модуль вантажиться й прихованих тестів немає
-const mod = { exports: {} };
-new Function('module', 'globalThis', js)(mod, {});
-const api = mod.exports;
-for (const id of HIDDEN) if (api.INSTRUMENTS[id]) throw new Error(`${id} лишився`);
-if (/OCI-R|Foa/i.test(js)) throw new Error('Згадка OCI-R лишилась у instruments.js');
+// перевірка: модуль вантажиться кожною мовою, прихованих тестів немає
+for (const l of langs) for (const id of HIDDEN) if (loadInstruments(jsDir, l).INSTRUMENTS[id]) throw new Error(`${id} лишився (${l})`);
+for (const f of jsFiles) if (/OCI-R|\bFoa\b|T\.ocir|'ocir'/i.test(readFileSync(join(jsDir, f), 'utf8'))) throw new Error('Згадка OCI-R лишилась у ' + f);
+const api = loadInstruments(jsDir);
 
 // окремі сторінки тестів, sitemap.xml, robots.txt — лише для опублікованих тестів
-const webSlugs = loadInstruments(join(src, 'assets/js/instruments.js')).SLUGS;
+const webSlugs = loadInstruments(join(src, 'assets/js')).SLUGS;
 for (const id of HIDDEN) rmSync(join(out, webSlugs[id] + '.html'), { force: true });
 const pages = generate(out, { sitemap: true });
 const idx = join(out, 'index.html');
@@ -42,9 +43,6 @@ writeFileSync(idx, readFileSync(idx, 'utf8').replace(/, нав’язливос�
 for (const f of readdirSync(out).filter((f) => f.endsWith('.html'))) {
   if (/OCI-R|нав’язлив|okr-ocir/i.test(readFileSync(join(out, f), 'utf8'))) throw new Error('Згадка OCI-R / нав’язливостей лишилась у ' + f);
 }
-
-const icons = join(out, 'assets/js/icons.js');
-if (existsSync(icons)) writeFileSync(icons, readFileSync(icons, 'utf8').replace(/^\s*ocir:.*\n/m, ''));
 
 // кількість тестів на головній — і без JS, і до завантаження скриптів (картки сімей рахуються один раз, + тест IQ)
 const nTests = Object.values(api.INSTRUMENTS).filter((x) => !x.family || x.family === x.id).length + 1;
